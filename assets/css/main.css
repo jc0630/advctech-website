@@ -12,6 +12,7 @@
   --tech-soft:#4F9BD4;         /* 提亮的科技藍 */
   --cyan:#6FD2E8;              /* 線條／高光點綴 */
   --white:#FFFFFF;
+  --paper:#FAFCFD;             /* 底層畫布：帶一點冷調，避免整片死白 */
   --gray-bg:#F5F7F9;
   --line:#E4E9ED;
   --text:#2B3138;
@@ -44,9 +45,30 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
   font-family:"Noto Sans TC","Inter",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-  font-size:16.5px;line-height:1.85;color:var(--text);background:var(--white);
+  font-size:16.5px;line-height:1.85;color:var(--text);background:var(--paper);
   letter-spacing:.012em;font-feature-settings:"palt" 1;text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;
+}
+/* 底層畫布：原本整片純白太空，加入極淡的工程格線與藍調光暈做底。
+   兩層都是 position:fixed，捲動時維持不動，讓各區塊像疊在同一張紙上。
+   對比刻意壓到最低（線條 3.5% 透明度），不影響任何文字可讀性。
+   首頁 .mt 主題有自己的背景層，這裡排除以免兩套相疊。 */
+body:not(.mt)::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 6% 0%,rgba(39,103,148,.06),transparent 62%),
+    radial-gradient(760px 560px at 98% 26%,rgba(111,210,232,.055),transparent 64%),
+    radial-gradient(1000px 700px at 46% 104%,rgba(39,103,148,.05),transparent 66%),
+    var(--paper);
+}
+body:not(.mt)::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(23,53,71,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,53,71,.035) 1px,transparent 1px);
+  background-size:76px 76px;
+  mask-image:radial-gradient(128% 104% at 50% 0%,#000 0%,rgba(0,0,0,.4) 56%,transparent 100%);
+  -webkit-mask-image:radial-gradient(128% 104% at 50% 0%,#000 0%,rgba(0,0,0,.4) 56%,transparent 100%);
 }
 img{max-width:100%;display:block}
 a{color:var(--tech);text-decoration:none;transition:color .25s var(--ease)}
@@ -63,7 +85,8 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- Layout ---------- */
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .sec{padding:var(--sp-sec) 0;position:relative}
-.sec--gray{background:var(--gray-bg)}
+/* 半透明讓底層格線微微透出，灰色區塊才不會變成貼上去的實色色塊 */
+.sec--gray{background:rgba(240,244,248,.82)}
 .sec--navy{background:var(--navy);color:#D6E1E7}
 .sec--navy h2,.sec--navy h3{color:#fff}
 .sec--tight{padding:72px 0}
@@ -798,11 +821,54 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
 .drop{background:var(--gray-bg);border-color:#D6DEE5}
 .drop:hover,.drop.over{background:rgba(79,155,212,.06);box-shadow:0 0 0 4px rgba(79,155,212,.1)}
 
-/* ---------- 10. CTA / Footer ---------- */
-.cta{background:linear-gradient(130deg,var(--navy) 0%,var(--ink) 68%)}
-.cta__dec{border-color:rgba(79,155,212,.2);animation:ring 48s linear infinite}
+/* ---------- 10. CTA / Footer ----------
+   CTA 原為深藍滿版，緊接同樣深色的 Footer，頁尾會疊成一大塊深色、視覺過重。
+   改為「淺底＋浮起面板」：CTA 收在亮面，Footer 的深色才有對比可言。
+   首頁（.mt）已有自己的 CTA 樣式，不受此處影響。 */
+.cta{
+  color:var(--text);padding:clamp(72px,7vw,104px) 0 clamp(80px,7.6vw,112px);
+  background:
+    radial-gradient(880px 440px at 10% -12%,rgba(39,103,148,.09),transparent 68%),
+    radial-gradient(760px 430px at 95% 112%,rgba(111,210,232,.11),transparent 70%),
+    linear-gradient(180deg,#FFFFFF 0%,#EDF2F7 100%);
+}
+/* 上緣髮絲線，與前一個區塊分界 */
+.cta::before{content:"";position:absolute;inset:0 0 auto;height:1px;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(39,103,148,.28),transparent)}
+/* 原本為深底設計的網格與圓環改成淺底用的低彩度版本 */
+.cta__grid{opacity:.5;
+  background-image:linear-gradient(rgba(23,53,71,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(23,53,71,.05) 1px,transparent 1px)}
+.cta__dec{border-color:rgba(39,103,148,.16);animation:ring 48s linear infinite}
+.cta__dec::after{border-color:rgba(39,103,148,.1)}
 @keyframes ring{to{transform:translateY(-50%) rotate(360deg)}}
-.cta__tel svg{color:var(--cyan)}
+
+/* .wrap 本身升級為浮起面板，不需改動 HTML */
+.cta .wrap{
+  position:relative;z-index:2;isolation:isolate;overflow:hidden;
+  /* .wrap 原本是滿版容器，改成面板後要自己留外側留白，否則窄螢幕會貼邊 */
+  width:calc(100% - 48px);margin-inline:auto;
+  max-width:calc(var(--wrap) - 40px);
+  padding:clamp(34px,3.6vw,52px) clamp(26px,3.2vw,54px);
+  border-radius:var(--radius-lg);
+  border:1px solid rgba(39,103,148,.14);
+  background:linear-gradient(126deg,#FFFFFF 0%,#F2F6FB 46%,#DFEAF5 100%);
+  box-shadow:var(--shadow-lg);
+}
+/* 面板頂端的品牌色帶 */
+.cta .wrap::before{content:"";position:absolute;inset:0 0 auto;height:2px;z-index:2;
+  background:linear-gradient(90deg,var(--tech),var(--tech-soft) 48%,var(--cyan))}
+.cta h2{color:var(--navy)}
+.cta p{color:var(--muted)}
+.cta__tel{color:var(--navy)}
+.cta__tel svg{color:var(--tech)}
+.cta__tel:hover{color:var(--tech)}
+/* 淺底面板上的按鈕改為實心藍，否則白框白字會看不見 */
+.cta .btn--light{background:linear-gradient(126deg,var(--tech),var(--tech-soft));
+  color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.cta .btn--light::after{background:var(--navy)}
+.cta .btn--light:hover{color:#fff;border-color:transparent}
+
 .ftr{background:linear-gradient(180deg,var(--navy-deep) 0%,var(--ink) 100%);position:relative}
 .ftr::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(79,155,212,.45),transparent)}
