@@ -87,7 +87,7 @@ ${head2({ eyebrow: 'Process', title: '合作流程', desc: '天數為一般情�
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Checklist', title: '詢價需準備的資料', desc: '資料越完整，評估與報價越快；缺少部分資料仍可先行諮詢。' })}
 <ul class="chk" data-stag>${chk.map(([t, d]) => `<li><span class="bx"></span><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
-<div style="margin-top:36px"><a class="btn" href="contact.html#inquiry" data-mag>上傳圖面詢價${ic.ar}</a></div>
+<div style="margin-top:36px"><a class="btn" href="contact.html#inquiry" data-mag>提供圖面詢價${ic.ar}</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap" style="max-width:960px">
@@ -101,5 +101,5 @@ writeFileSync('services-material.html',
   head({ title: '材料代工', desc: '前行科技材料代工服務：來料加工、OEM、ODM 三種合作模式，從圖面評估、試模打樣到量產出貨的一貫化射出成型代工。' })
   + header('services-material.html')
   + banner({ title: '材料代工', en: 'Material Processing Service', img: 'oem', crumbs: [{ t: '專業服務', h: 'services-material.html' }, { t: '材料代工' }] })
-  + body + cta({ title: '準備好圖面了嗎？上傳後我們會回覆初步評估', desc: '支援 STEP、IGES、DWG、PDF 等格式，資料僅供內部評估使用。' }) + footer());
+  + body + cta({ title: '準備好圖面了嗎？填寫需求後我們會回覆初步評估', desc: '圖面可於送出表單後以 Email 補寄，支援 STEP、IGES、DWG、PDF 等格式，資料僅供內部評估使用。' }) + footer());
 console.log('services-material.html');

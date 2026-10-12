@@ -30,21 +30,18 @@
   /* ---------- 2. Header 行為 ---------- */
   function header() {
     var hdr = $('.hdr'), prog = $('.prog'), top = $('.top'), ring = $('.top__ring circle');
-    var last = 0, len = ring ? 2 * Math.PI * 24 : 0;
+    var len = ring ? 2 * Math.PI * 24 : 0;
     function on() {
       var y = window.pageYOffset;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var pct = max > 0 ? y / max : 0;
-      if (hdr) {
-        hdr.classList.toggle('is-stuck', y > 24);
-        hdr.classList.toggle('is-hidden', y > 420 && y > last && !$('.mnav.on'));
-      }
+      // 主選單全程置頂，只在捲動後縮高加陰影，不做向下捲動自動隱藏
+      if (hdr) hdr.classList.toggle('is-stuck', y > 24);
       if (prog) prog.style.width = (pct * 100) + '%';
       if (top) {
         top.classList.toggle('on', y > window.innerHeight * 0.85);
         if (ring) ring.style.strokeDasharray = (pct * len) + ' 999';
       }
-      last = y;
     }
     window.addEventListener('scroll', on, { passive: true });
     on();
@@ -222,27 +219,8 @@
     });
   }
 
-  /* ---------- 10. 表單／上傳 ---------- */
+  /* ---------- 10. 表單 ---------- */
   function form() {
-    var d = $('.drop');
-    if (d) {
-      var inp = $('input[type=file]', d), lab = $('.drop b', d);
-      d.addEventListener('click', function () { inp && inp.click(); });
-      ['dragenter', 'dragover'].forEach(function (k) {
-        d.addEventListener(k, function (e) { e.preventDefault(); d.classList.add('over'); });
-      });
-      ['dragleave', 'drop'].forEach(function (k) {
-        d.addEventListener(k, function (e) { e.preventDefault(); d.classList.remove('over'); });
-      });
-      d.addEventListener('drop', function (e) {
-        if (e.dataTransfer.files.length && inp) { inp.files = e.dataTransfer.files; sync(); }
-      });
-      if (inp) inp.addEventListener('change', sync);
-      function sync() {
-        if (!inp.files.length) return;
-        lab.textContent = inp.files.length > 1 ? ('已選擇 ' + inp.files.length + ' 個檔案') : inp.files[0].name;
-      }
-    }
     var f = $('form[data-inquiry]');
     if (f) {
       f.addEventListener('submit', function (e) {

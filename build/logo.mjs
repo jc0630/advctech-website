@@ -6,13 +6,6 @@ import { deflateSync, inflateSync } from 'zlib';
 
 const SRC = 'assets/前行 logo.png';
 
-// 原始標誌檔不隨版控散佈；缺檔時沿用 assets/img/ 下既有的產出，不中斷整包建置。
-// 要重新產生請先還原：git checkout b50061e -- "assets/前行 logo.png"
-if (!existsSync(SRC)) {
-  console.warn(`略過標誌產生：找不到 ${SRC}，沿用 assets/img/logo-mark*.png 與 favicon.png`);
-  process.exit(0);
-}
-
 /* ---------- 最小 PNG 解碼（8-bit RGBA） ---------- */
 function decode(buf) {
   let p = 8, w = 0, h = 0, ct = 0, idat = [];
@@ -70,7 +63,14 @@ function encode(w, h, px) {
   ]);
 }
 
-/* ---------- 影像處理 ---------- */
+/* ---------- 影像處理 ----------
+   原始標誌檔不隨版控散佈；缺檔時沿用 assets/img/ 下既有的產出。
+   這裡必須是「跳過本模組」而非 process.exit —— all.mjs 以 import 串接各模組，
+   中途結束行程會讓後面的頁面模組完全不執行。
+   要重新產生請先還原：git checkout b50061e -- "assets/前行 logo.png" */
+if (!existsSync(SRC)) {
+  console.warn(`略過標誌產生：找不到 ${SRC}，沿用 assets/img/logo-mark*.png 與 favicon.png`);
+} else {
 const src = decode(readFileSync(SRC));
 const S = src.w * 4;
 const at = (x, y) => { const i = y * S + x * 4; return [src.px[i], src.px[i + 1], src.px[i + 2], src.px[i + 3]]; };
@@ -154,3 +154,4 @@ fav.px.copy(fpx, oy * side * 4);
 writeFileSync('assets/img/favicon.png', encode(side, side, fpx));
 
 console.log(`logo-mark.png ${markS.w}x${markS.h}, logo-mark-w.png, favicon.png`);
+}

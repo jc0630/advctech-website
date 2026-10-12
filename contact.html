@@ -77,14 +77,9 @@
 <input id="material" name="material" type="text" placeholder="例：PFA、PEEK，或說明使用環境"></div>
 <div class="fld"><label for="qty">預估數量</label>
 <input id="qty" name="qty" type="text" placeholder="例：試作 50 件、年需求 5,000 件"></div>
-<div class="fld fld--full"><label>圖面上傳</label>
-<label class="drop"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/></svg>
-<b>點擊選擇檔案，或將檔案拖曳至此</b>
-<span>支援 STEP、IGES、DWG、PDF、ZIP，單檔 20MB 以內</span>
-<input type="file" name="file" multiple accept=".step,.stp,.igs,.iges,.dwg,.dxf,.pdf,.zip"></label></div>
 <div class="fld fld--full"><label for="msg">需求說明</label>
 <textarea id="msg" name="msg" placeholder="請說明零件用途、使用環境（溫度／藥品／負載）、關鍵尺寸或外觀要求，以及希望的交期。"></textarea></div>
-<div class="formnote"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg><span>您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露。如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
+<div class="formnote"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg><span>圖面請於送出後以 Email 寄至 <a class="en" href="mailto:sales@advctech.com.tw">sales@advctech.com.tw</a>（STEP、IGES、DWG、PDF 皆可）。您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露；如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
 <div class="fld fld--full"><button class="btn" type="submit" style="width:100%" data-mag>送出詢價<svg class="ar" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
 </form>
 <p class="sec-desc" style="text-align:center;margin-top:20px;font-size:14px">※ 此表單為前端示範，上線前需串接後端收件程式或表單服務。</p>

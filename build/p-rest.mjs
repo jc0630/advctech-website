@@ -130,14 +130,9 @@ ${sel('industry', '產業別', [['', '請選擇'], ['semi', '半導體／設備'
 ${sel('need', '需求類型', [['', '請選擇'], ['large', '大型機台射出'], ['teflon', '鐵弗龍（PFA／FEP）射出'], ['special', '特殊材料射出'], ['oem', '材料代工／OEM／ODM'], ['other', '其他或尚未確定']], true)}
 ${txt('material', '材料', '例：PFA、PEEK，或說明使用環境')}
 ${txt('qty', '預估數量', '例：試作 50 件、年需求 5,000 件')}
-<div class="fld fld--full"><label>圖面上傳</label>
-<label class="drop">${ic.file.replace('<svg', '<svg width="34" height="34"')}
-<b>點擊選擇檔案，或將檔案拖曳至此</b>
-<span>支援 STEP、IGES、DWG、PDF、ZIP，單檔 20MB 以內</span>
-<input type="file" name="file" multiple accept=".step,.stp,.igs,.iges,.dwg,.dxf,.pdf,.zip"></label></div>
 <div class="fld fld--full"><label for="msg">需求說明</label>
 <textarea id="msg" name="msg" placeholder="請說明零件用途、使用環境（溫度／藥品／負載）、關鍵尺寸或外觀要求，以及希望的交期。"></textarea></div>
-<div class="formnote">${ic.lock}<span>您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露。如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
+<div class="formnote">${ic.lock}<span>圖面請於送出後以 Email 寄至 <a class="en" href="mailto:${S.mail}">${S.mail}</a>（STEP、IGES、DWG、PDF 皆可）。您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露；如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
 <div class="fld fld--full"><button class="btn" type="submit" style="width:100%" data-mag>送出詢價${ic.ar}</button></div>
 </form>
 <p class="sec-desc" style="text-align:center;margin-top:20px;font-size:14px">※ 此表單為前端示範，上線前需串接後端收件程式或表單服務。</p>
