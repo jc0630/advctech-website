@@ -25,6 +25,14 @@
 node build/all.mjs     # 產生全部頁面與佔位圖
 ```
 
+> 攝影原圖（`assets/*.jpg`，約 80MB）與標誌原檔 `assets/前行 logo.png` 不留在工作目錄，
+> 上站用的壓縮檔已產生於 `assets/img/`。缺原檔時 `build/img.mjs` 與 `build/logo.mjs` 會跳過並沿用既有產出，
+> 不會中斷建置。要重新壓圖或重做標誌，先還原原檔：
+>
+> ```bash
+> git checkout b50061e -- assets/
+> ```
+
 - `build/layout.mjs`：公司資料、主選單、Header／Banner／CTA／Footer 共用元件
 - `build/p-*.mjs`：各頁內容資料
 - `build/img.mjs`：SVG 佔位視覺產生器

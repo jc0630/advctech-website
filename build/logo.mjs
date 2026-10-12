@@ -1,10 +1,17 @@
 /* 由 assets/前行 logo.png 產生網站用的標誌檔。
    來源為白底方圖（上：圖標 / 中：前行科技 / 下：Advancing Technology），
    這裡裁出圖標區並去白底，另產生深色底用的白色剪影與 favicon。 */
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { deflateSync, inflateSync } from 'zlib';
 
 const SRC = 'assets/前行 logo.png';
+
+// 原始標誌檔不隨版控散佈；缺檔時沿用 assets/img/ 下既有的產出，不中斷整包建置。
+// 要重新產生請先還原：git checkout b50061e -- "assets/前行 logo.png"
+if (!existsSync(SRC)) {
+  console.warn(`略過標誌產生：找不到 ${SRC}，沿用 assets/img/logo-mark*.png 與 favicon.png`);
+  process.exit(0);
+}
 
 /* ---------- 最小 PNG 解碼（8-bit RGBA） ---------- */
 function decode(buf) {

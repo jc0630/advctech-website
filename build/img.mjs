@@ -1,13 +1,19 @@
 // 產生 SVG 佔位視覺（深藍冷色調工業意象），日後直接以同名實拍照替換即可
-import { writeFileSync, mkdirSync, copyFileSync, rmSync } from 'fs';
+import { writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from 'fs';
 import { execFileSync } from 'child_process';
 import { FILES, PHOTO } from './photo.mjs';
 mkdirSync('assets/img', { recursive: true });
 
 // 實拍照：壓縮後輸出成 assets/img/photo-*.jpg（同一張可供多個版位共用）
 // 原圖為 5000px 以上的素材，直接上站過重；macOS 以 sips 縮至 1920px，其他平台退回原檔複製
+// 原圖（assets/*.jpg，約 80MB）不隨版控散佈，缺檔時沿用既有產出；
+// 要重新壓圖請先還原：git checkout b50061e -- assets/
 for (const [k, f] of Object.entries(FILES)) {
   const out = `assets/img/photo-${k}.jpg`;
+  if (!existsSync(`assets/${f}`)) {
+    console.warn(`略過 photo-${k}.jpg：找不到原圖 assets/${f}${existsSync(out) ? '，沿用既有檔案' : '，且無既有產出'}`);
+    continue;
+  }
   try {
     execFileSync('sips', ['-Z', '1920', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70',
       `assets/${f}`, '--out', out], { stdio: 'ignore' });
