@@ -10,7 +10,7 @@ function svg(name, { label = '', seed = 7, mode = 'machine' }) {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#17436F"/><stop offset=".55" stop-color="#0F2C4C"/><stop offset="1" stop-color="#091D33"/>
+<stop offset="0" stop-color="#17436F"/><stop offset=".55" stop-color="#173547"/><stop offset="1" stop-color="#091D33"/>
 </linearGradient>
 <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
@@ -31,41 +31,41 @@ function svg(name, { label = '', seed = 7, mode = 'machine' }) {
   if (mode === 'machine') {
     // 大型機台剪影：主機身 + 鎖模單元 + 管線
     const base = H - 120;
-    s += `<g fill="#0A2238" stroke="#3B7EBF" stroke-opacity=".45" stroke-width="2">`;
+    s += `<g fill="#0A2238" stroke="#4487BC" stroke-opacity=".45" stroke-width="2">`;
     s += `<rect x="160" y="${base - 420}" width="520" height="420" rx="6"/>`;
     s += `<rect x="700" y="${base - 300}" width="340" height="300" rx="6"/>`;
     s += `<rect x="1060" y="${base - 500}" width="400" height="500" rx="6"/>`;
     s += `</g>`;
-    s += `<g stroke="#5E9BD6" stroke-opacity=".55" stroke-width="3" fill="none">`;
+    s += `<g stroke="#68A6CE" stroke-opacity=".55" stroke-width="3" fill="none">`;
     s += `<circle cx="420" cy="${base - 260}" r="92"/><circle cx="420" cy="${base - 260}" r="44"/>`;
     s += `<path d="M680 ${base - 180} H700 M1040 ${base - 220} H1060"/>`;
     s += `<rect x="1120" y="${base - 440}" width="280" height="150" rx="4"/>`;
     s += `</g>`;
-    s += `<g fill="#4FD1A5" opacity=".75">`;
+    s += `<g fill="#9FA4A9" opacity=".75">`;
     for (let i = 0; i < 6; i++) s += `<rect x="${1150 + i * 40}" y="${base - 240}" width="18" height="${18 + r() * 60}" rx="2"/>`;
     s += `</g>`;
   } else if (mode === 'factory') {
     const base = H - 90;
-    s += `<g fill="#0A2238" stroke="#3B7EBF" stroke-opacity=".4" stroke-width="2">`;
+    s += `<g fill="#0A2238" stroke="#4487BC" stroke-opacity=".4" stroke-width="2">`;
     s += `<rect x="80" y="${base - 300}" width="1440" height="300"/>`;
     for (let i = 0; i < 6; i++) s += `<polygon points="${80 + i * 240},${base - 300} ${200 + i * 240},${base - 400} ${320 + i * 240},${base - 300}"/>`;
-    s += `</g><g fill="#5E9BD6" opacity=".28">`;
+    s += `</g><g fill="#68A6CE" opacity=".28">`;
     for (let i = 0; i < 18; i++) s += `<rect x="${120 + i * 78}" y="${base - 230}" width="48" height="110"/>`;
     s += `</g>`;
   } else if (mode === 'parts') {
-    s += `<g stroke="#5E9BD6" stroke-opacity=".5" fill="#0A2238" stroke-width="2">`;
+    s += `<g stroke="#68A6CE" stroke-opacity=".5" fill="#0A2238" stroke-width="2">`;
     for (let i = 0; i < 9; i++) {
       const cx = 240 + (i % 3) * 420, cy = 260 + Math.floor(i / 3) * 290, rr = 70 + r() * 50;
       s += `<circle cx="${cx}" cy="${cy}" r="${rr}"/><circle cx="${cx}" cy="${cy}" r="${rr * 0.45}" fill="#091D33"/>`;
     }
     s += `</g>`;
   } else if (mode === 'lab') {
-    s += `<g stroke="#5E9BD6" stroke-opacity=".5" stroke-width="2" fill="none">`;
+    s += `<g stroke="#68A6CE" stroke-opacity=".5" stroke-width="2" fill="none">`;
     s += `<rect x="200" y="200" width="1200" height="700" rx="8" fill="#0A2238"/>`;
     s += `<path d="M200 560 H1400 M800 200 V900"/>`;
     s += `<circle cx="500" cy="380" r="110"/><circle cx="1100" cy="730" r="90"/>`;
     s += `<rect x="920" y="280" width="340" height="200" rx="4"/>`;
-    s += `</g><g fill="#4FD1A5" opacity=".6"><circle cx="500" cy="380" r="16"/><circle cx="1100" cy="730" r="12"/></g>`;
+    s += `</g><g fill="#9FA4A9" opacity=".6"><circle cx="500" cy="380" r="16"/><circle cx="1100" cy="730" r="12"/></g>`;
   }
   s += `<rect width="${W}" height="${H}" fill="url(#f)"/>`;
   if (label) s += `<text x="64" y="${H - 54}" fill="#ffffff" fill-opacity=".34" font-family="Inter,sans-serif" font-size="30" letter-spacing="6">${label}</text>`;
@@ -101,5 +101,23 @@ const list = [
   ['cert-3', 'IATF', 197, 'lab'],
   ['cert-4', 'CERTIFICATE', 199, 'lab'],
 ];
+
+// 產品頁視覺（12 項）
+const prodImgs = [
+  ['p-large-housing', 'EQUIPMENT HOUSING', 211, 'machine'],
+  ['p-large-crate', 'CRATE / PALLET', 223, 'factory'],
+  ['p-large-panel', 'LARGE PANEL', 227, 'parts'],
+  ['p-large-frame', 'STRUCTURAL FRAME', 229, 'machine'],
+  ['p-teflon-fitting', 'PFA FITTING', 233, 'parts'],
+  ['p-teflon-valve', 'VALVE / LINING', 239, 'parts'],
+  ['p-teflon-fluid', 'HIGH PURITY', 241, 'lab'],
+  ['p-teflon-thin', 'FEP THIN WALL', 251, 'parts'],
+  ['p-special-peek', 'PEEK WEAR PART', 257, 'parts'],
+  ['p-special-pps', 'PPS STRUCTURAL', 263, 'parts'],
+  ['p-special-pei', 'PEI HEAT RESIST', 269, 'lab'],
+  ['p-special-fiber', 'FIBER REINFORCED', 271, 'parts'],
+];
+prodImgs.forEach(([n, l, s, m]) => svg(n, { label: l, seed: s, mode: m }));
+
 list.forEach(([n, l, s, m]) => svg(n, { label: l, seed: s, mode: m }));
-console.log('images:', list.length);
+console.log('images:', list.length + prodImgs.length);

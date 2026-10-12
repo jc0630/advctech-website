@@ -2,14 +2,15 @@
 
 依《前行科技官方網站｜網站設計說明書》實作的靜態網站。無框架、無建置相依，直接以瀏覽器開啟 `index.html` 即可。
 
-## 頁面（13 頁）
+## 頁面（25 頁）
 
 | 檔案 | 對應 |
 |---|---|
 | `index.html` | 首頁（8 區塊對應 8 個主選單） |
 | `about.html` | 關於前行科技 |
-| `products.html` | 產品項目總覽（三大能力左右交錯） |
-| `products-large.html` / `products-teflon.html` / `products-special.html` | 三個能力子頁（共用 9 區塊版型） |
+| `products.html` | 產品項目總覽（三大分類左右交錯，列出各分類下的品項） |
+| `products-large.html` / `products-teflon.html` / `products-special.html` | 三個分類總覽頁，各含該分類的產品列表 |
+| `product-<分類>-<品項>.html` | 12 個產品詳細頁（共用版型：規格表、製程重點、應用、製作流程、同分類其他品項） |
 | `services-material.html` | 專業服務：材料代工 |
 | `quality.html` | 品質管理 |
 | `cases.html` / `case-detail.html` | 實績案例列表／內頁 |
@@ -27,6 +28,21 @@ node build/all.mjs     # 產生全部頁面與佔位圖
 - `build/layout.mjs`：公司資料、主選單、Header／Banner／CTA／Footer 共用元件
 - `build/p-*.mjs`：各頁內容資料
 - `build/img.mjs`：SVG 佔位視覺產生器
+- `build/logo.mjs`：由 `assets/前行 logo.png` 裁出圖標、去白底，產生 `assets/img/logo-mark.png`（淺底用）、`logo-mark-w.png`（深底用白色剪影）、`favicon.png`
+
+## 產品項目階層
+
+```
+產品項目 products.html
+├─ 大型機台射出 products-large.html   → 設備機構外殼件／物流週轉箱與棧板／大面積面板件／承載結構支架
+├─ 鐵弗龍射出   products-teflon.html  → PFA 管件與接頭／閥體與內襯零件／高潔淨流體零件／FEP 薄件與護套
+└─ 特殊材料射出 products-special.html → PEEK 耐磨傳動件／PPS 耐化學結構件／PEI 耐熱電子件／玻纖碳纖強化件
+```
+
+分類頁為總覽（分類簡介＋產品列表＋設備＋材料＋應用），點選單一產品才進入詳細頁。
+產品資料集中在 `build/p-products.mjs` 的 `PRODUCTS` 陣列，新增品項只要加一筆物件並於 `build/img.mjs` 補一張 `p-<id>` 佔位圖。
+
+> 產品頁的規格數值（尺寸範圍、肉厚、耐溫、公差）為一般可承接範圍的示意，**上線前請由廠內確認實際可行數據後修正**。
 
 ## 設計規格對應
 
@@ -51,6 +67,7 @@ node build/all.mjs     # 產生全部頁面與佔位圖
 3. **Google 地圖**：`contact.html` 的 `.map` 區塊置換為實際地址 iframe。
 4. **公司資料**：`build/layout.mjs` 最上方 `S` 物件（電話、Email、地址、營業時間）需填入正式資訊。
 5. **認證證書**：`quality.html` 的證書縮圖需替換為實際掃描檔；未取得的認證不要列入。
+6. **產品規格數值**：12 個產品頁的規格表需由廠內核對後修正；標誌若有向量原始檔（AI／SVG／EPS），建議替換 `assets/img/logo-mark*.png` 以獲得更佳的高解析顯示。
 
 ## 說明書第七節「待確認事項」在本版的處理方式
 

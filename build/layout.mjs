@@ -1,7 +1,7 @@
 // 共用元件：Header / 內頁 Banner / 詢價 CTA / Footer
 export const S = {
   name: '前行科技股份有限公司',
-  en: 'ADVCTECH',
+  en: 'Advancing Technology',
   slogan: '精準製造，驅動未來',
   sub: '持續精進製造技術與品質管理，提供專業、穩定且具彈性的 OEM／ODM 服務。',
   tel: '03-000-0000',
@@ -42,14 +42,13 @@ export const ic = {
   lock: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>',
 };
 
-export const logo = (c1 = '#0F2C4C', c2 = '#1E5A96') =>
-  `<svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-<path class="m1" d="M20 3L35 11v8l-15-8-15 8v-8L20 3z" fill="${c1}"/>
-<path class="m2" d="M20 21l15-8v16l-15 8-15-8V13l15 8z" fill="${c2}" fill-opacity=".92"/></svg>`;
+// 標誌圖檔由 build/logo.mjs 從「assets/前行 logo.png」裁切產生
+export const logo = (dark) =>
+  `<img class="brand__mark" src="assets/img/logo-mark${dark ? '-w' : ''}.png" alt="" width="52" height="35" aria-hidden="true">`;
 
 const brand = (dark) => `<a class="brand" href="index.html" aria-label="${S.name}">
-${logo(dark ? '#FFFFFF' : '#0F2C4C', dark ? '#3B7EBF' : '#1E5A96')}
-<span class="brand__tx"><b>前行科技</b><span>ADVCTECH</span></span></a>`;
+${logo(dark)}
+<span class="brand__tx"><b>前行科技</b><span>${S.en}</span></span></a>`;
 
 export function head(p) {
   return `<!DOCTYPE html>
@@ -62,16 +61,17 @@ export function head(p) {
 <meta property="og:title" content="${p.title}｜${S.name}">
 <meta property="og:description" content="${p.desc}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0F2C4C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3L35 11v8l-15-8-15 8v-8L20 3z' fill='%230F2C4C'/%3E%3Cpath d='M20 21l15-8v16l-15 8-15-8V13l15 8z' fill='%231E5A96'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#173547">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-<div class="load"><div class="load__m">${logo('#FFFFFF', '#3B7EBF').replace('class="brand__mark"', 'class="brand__mark" style="width:52px;height:52px"').replace('class="m1"', 'class="m1 ld1"').replace('class="m2"', 'class="m2 ld2"')}
-<div class="load__bar"><i></i></div><div class="load__tx">ADVCTECH</div></div></div>
+<div class="load"><div class="load__m">
+<img class="load__lg" src="assets/img/logo-mark-w.png" alt="" width="104" height="70">
+<div class="load__bar"><i></i></div><div class="load__tx">${S.en}</div></div></div>
 <div class="prog"></div>`;
 }
 
@@ -143,7 +143,7 @@ ${col('網站地圖', [NAV[1], { t: '材料代工', h: 'services-material.html' 
 <li>${ic.clock}<span>${S.hours}</span></li>
 </ul></div>
 </div>
-<div class="ftr__bt"><span>© ${new Date().getFullYear()} ${S.name} ADVCTECH. All rights reserved.</span>
+<div class="ftr__bt"><span>© ${new Date().getFullYear()} ${S.name}　Advancing Technology. All rights reserved.</span>
 <span class="lk"><a href="#">隱私權政策</a><a href="contact.html">聯絡我們</a></span></div>
 </div></footer>
 <button class="top" aria-label="回到頂端">

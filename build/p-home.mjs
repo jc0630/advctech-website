@@ -18,7 +18,7 @@ ${slides.map(([f], i) => `<div class="hero__sl${i === 0 ? ' on' : ''}"><div clas
 <p class="hero__sub">${S.sub}核心能力涵蓋大型機台射出、氟樹脂（PFA／FEP）射出與特殊材料射出應用。</p>
 <div class="hero__btns">
 <a class="btn" href="contact.html#inquiry" data-mag>立即詢價${ic.ar}</a>
-<a class="btn btn--light" href="products.html">了解製造能力${ic.ar}</a>
+<a class="btn btn--light" href="products.html">了解產品項目${ic.ar}</a>
 </div>
 </div>
 <div class="hero__bar"><div class="wrap">
@@ -51,18 +51,18 @@ const prods = [
 ];
 const products = `<section class="sec sec--gray" id="products">
 <div class="wrap">
-${head2({ eyebrow: 'Capabilities', title: '三大射出能力', desc: '依材料特性與零件尺寸選擇對應產線，先確認需求可行性，再進入打樣與量產。', center: true })}
+${head2({ eyebrow: 'Capabilities', title: '三大產品分類', desc: '依材料特性與零件尺寸選擇對應產線，先確認需求可行性，再進入打樣與量產。', center: true })}
 <div class="grid g-3" data-stag>
 ${prods.map(([t, en, img, d, h]) => `<a class="card" href="${h}">
 <div class="card__im"><div class="ph" style="background-image:url(assets/img/${img}.svg)"></div></div>
 <div class="card__bd"><span class="card__en">${en}</span><h3>${t}</h3><p>${d}</p>
-<span class="tlink"><span class="ul">查看能力</span>${ic.ar}</span></div></a>`).join('')}
+<span class="tlink"><span class="ul">查看分類</span>${ic.ar}</span></div></a>`).join('')}
 </div></div></section>`;
 
 const steps = [
   ['需求諮詢', '確認用途、材料與數量'], ['圖面評估', '可成型性與模具方案'],
-  ['模具與試模', '開模、試модель修正'], ['量產製造', '製程參數固定後生產'], ['品檢出貨', '檢驗合格後包裝交付'],
-].map(([a, b]) => [a, b.replace('試модель', '試模')]);
+  ['模具與試模', '開模、試模與修正'], ['量產製造', '製程參數固定後生產'], ['品檢出貨', '檢驗合格後包裝交付'],
+];
 
 const service = `<section class="sec" id="service">
 <div class="wrap">
@@ -80,7 +80,7 @@ const quality = `<section class="sec sec--navy sec--tight" id="quality">
 <div class="rv-l"><div class="eyebrow en">Quality</div>
 <h2 class="sec-title" style="margin-bottom:12px">品質管理</h2>
 <p class="sec-desc">IQC → IPQC → FQC → OQC 四階段檢驗，每批次保留量測紀錄。</p>
-<a class="tlink" style="color:#5E9BD6;margin-top:18px" href="quality.html"><span class="ul">品質制度說明</span>${ic.ar}</a></div>
+<a class="tlink" style="color:#68A6CE;margin-top:18px" href="quality.html"><span class="ul">品質制度說明</span>${ic.ar}</a></div>
 <div class="certs" data-stag>${certs.map(([a, b]) => `<div class="cert">${ic.shield}<div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div>
 </div></section>`;
 

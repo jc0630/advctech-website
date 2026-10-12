@@ -23,7 +23,7 @@ const aboutBody = `
 <div class="split__tx rv-l">${head2({ eyebrow: 'Company', title: '以製造服務為本的射出成型專業廠' })}
 <p class="lead">${S.name}（Advctech）專注於射出成型製造服務，提供 OEM／ODM 客製化代工。我們不經營品牌產品，而是把資源放在成型技術、設備維護與品質管理上，成為客戶穩定的製造後盾。</p>
 <p>公司核心能力涵蓋大型機台射出、氟樹脂（PFA／FEP）射出與特殊材料射出三大方向，服務對象以有射出代工需求的企業採購、研發與工程人員為主。</p>
-<a class="ftr__parent" style="border-color:var(--line);color:var(--text);margin-top:10px" href="products.html">查看三大製造能力${ic.ar}</a>
+<a class="ftr__parent" style="border-color:var(--line);color:var(--text);margin-top:10px" href="products.html">查看三大產品分類${ic.ar}</a>
 </div>
 <div class="split__im rv-r">${fig('plant-1', '4x3', '廠區外觀｜替換實拍照')}<span class="accent"></span></div>
 </div></section>
@@ -36,8 +36,8 @@ const aboutBody = `
 <div class="ic__n en">0${i + 1}</div><div class="ic__ico">${ic.shield}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
 <div class="ic" style="display:flex;flex-direction:column;justify-content:center;background:var(--navy)">
 <h3 style="color:#fff;font-size:20px">想了解我們怎麼做？</h3>
-<p style="color:#AEC2DA;margin-bottom:18px">從品質管理制度看起最直接。</p>
-<a class="tlink" style="color:#5E9BD6" href="quality.html"><span class="ul">品質管理</span>${ic.ar}</a></div>
+<p style="color:#A9BCC6;margin-bottom:18px">從品質管理制度看起最直接。</p>
+<a class="tlink" style="color:#68A6CE" href="quality.html"><span class="ul">品質管理</span>${ic.ar}</a></div>
 </div></div></section>
 
 <section class="sec"><div class="wrap">
