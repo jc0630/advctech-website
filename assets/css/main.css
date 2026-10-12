@@ -7,28 +7,36 @@
 :root{
   --navy:#173547;
   --navy-deep:#0E2430;
+  --ink:#081722;               /* 深色區段漸層底 */
   --tech:#276794;
-  --tech-soft:#4487BC;
+  --tech-soft:#4F9BD4;         /* 提亮的科技藍 */
+  --cyan:#6FD2E8;              /* 線條／高光點綴 */
   --white:#FFFFFF;
-  --gray-bg:#F2F4F6;
-  --line:#DCE1E5;
-  --text:#2F3338;
-  --muted:#6C747B;
+  --gray-bg:#F5F7F9;
+  --line:#E4E9ED;
+  --text:#2B3138;
+  --muted:#6B7580;
   --silver:#9A9DA2;
 
-  --wrap:1200px;
-  --gut:24px;
-  --radius:4px;
-  --sp-sec:100px;
+  --wrap:1240px;
+  --gut:28px;
+  --radius:6px;
+  --radius-lg:12px;
+  --sp-sec:124px;
+
+  /* 流體字級 */
+  --fs-h2:clamp(27px,3.1vw,42px);
+  --ls-tight:-.012em;
 
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
   --dur:.45s;
 
-  --shadow-sm:0 1px 2px rgba(23,53,71,.06), 0 2px 8px rgba(23,53,71,.05);
-  --shadow-md:0 6px 24px rgba(23,53,71,.10);
-  --shadow-lg:0 18px 48px rgba(23,53,71,.14);
-  --header-h:76px;
+  --shadow-sm:0 1px 2px rgba(16,40,56,.05), 0 2px 10px rgba(16,40,56,.04);
+  --shadow-md:0 10px 30px -12px rgba(16,40,56,.18), 0 2px 8px rgba(16,40,56,.05);
+  --shadow-lg:0 28px 64px -20px rgba(16,40,56,.28);
+  --glow:0 0 0 1px rgba(39,103,148,.18), 0 18px 44px -18px rgba(39,103,148,.45);
+  --header-h:80px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -36,13 +44,15 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
   font-family:"Noto Sans TC","Inter",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
-  font-size:16px;line-height:1.8;color:var(--text);background:var(--white);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-size:16.5px;line-height:1.85;color:var(--text);background:var(--white);
+  letter-spacing:.012em;font-feature-settings:"palt" 1;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;
 }
 img{max-width:100%;display:block}
 a{color:var(--tech);text-decoration:none;transition:color .25s var(--ease)}
 a:hover{color:var(--navy)}
-h1,h2,h3,h4{font-weight:700;line-height:1.35;color:var(--navy);margin:0 0 .6em}
+h1,h2,h3,h4{font-weight:700;line-height:1.35;color:var(--navy);margin:0 0 .6em;letter-spacing:var(--ls-tight)}
+:focus-visible{outline:2px solid var(--tech-soft);outline-offset:3px;border-radius:2px}
 p{margin:0 0 1em}
 ul{margin:0;padding:0;list-style:none}
 ::selection{background:var(--navy);color:#fff}
@@ -686,6 +696,120 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 .load__tx{font-size:11px;letter-spacing:.18em;color:#6E89A6;font-family:"Inter",sans-serif}
 
 /* =========================================================
+   風格升級｜科技・穩重・潔淨（後載覆寫，不動既有結構）
+   ========================================================= */
+
+/* ---------- 1. 留白節奏 ---------- */
+.sec-head{margin-bottom:64px;max-width:760px}
+h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
+.sec-desc{font-size:16.5px;line-height:1.9}
+.eyebrow{font-size:12px;letter-spacing:.22em;margin-bottom:16px}
+.eyebrow::before{width:34px;height:1.5px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.card__bd{padding:32px}
+.ic{padding:38px 32px}
+.split,.cap{gap:84px}
+
+/* ---------- 2. 潔淨底色與科技分隔線 ---------- */
+.sec--gray{background:radial-gradient(1100px 420px at 50% -12%,rgba(39,103,148,.055),transparent 70%),var(--gray-bg)}
+.sec--navy{background:radial-gradient(900px 540px at 86% 0%,rgba(79,155,212,.15),transparent 62%),
+  linear-gradient(180deg,var(--navy) 0%,var(--ink) 100%);color:#C7D6E0}
+.sec--gray::before,.sec--navy::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(79,155,212,.4),transparent)}
+.sec--navy .sec-desc{color:#A6BCCB}
+
+/* ---------- 3. Header 玻璃質感 ---------- */
+.hdr{background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+.hdr.is-stuck{background:rgba(255,255,255,.9);box-shadow:0 10px 30px -18px rgba(16,40,56,.5)}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;opacity:0;transition:opacity .4s var(--ease);
+  background:linear-gradient(90deg,transparent,rgba(79,155,212,.45),transparent)}
+.hdr.is-stuck::after{opacity:1}
+.nav__l::after{height:1.5px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.prog{height:2px;background:linear-gradient(90deg,var(--tech),var(--cyan));box-shadow:0 0 12px rgba(79,155,212,.55)}
+/* 版面加寬後，中尺寸螢幕收斂導覽間距避免溢出 */
+@media (max-width:1399px){
+  .hdr__in{gap:22px}
+  .nav{gap:0}
+  .nav__l{padding:10px 11px;font-size:14.5px;letter-spacing:0}
+  .hdr__tel{font-size:13.5px}
+}
+
+/* ---------- 4. 按鈕 ---------- */
+.btn{padding:16px 32px;font-weight:500;letter-spacing:.02em;
+  transition:border-color .3s var(--ease),color .3s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease-out)}
+.btn::after{background:linear-gradient(120deg,var(--tech),#3287C6)}
+.btn:hover{box-shadow:0 16px 32px -16px rgba(39,103,148,.8)}
+.btn:active{transform:translateY(1px)}
+.btn--sm{padding:12px 24px}
+
+/* ---------- 5. 卡片微互動：懸浮、光暈、游標高光 ---------- */
+.card::before{height:2px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.card:hover,.ic:hover{transform:translateY(-7px);box-shadow:var(--glow);border-color:rgba(39,103,148,.26)}
+.card__im .ph,.wallg .it .ph{filter:saturate(.9) contrast(1.03)}
+.card:hover .card__im .ph,.wallg .it:hover .ph{filter:none}
+.ic__ico{filter:drop-shadow(0 6px 14px rgba(39,103,148,.25))}
+/* 游標跟隨高光（JS 自動掛上 data-tilt，不需改 HTML） */
+[data-tilt]{--mx:50%;--my:50%;position:relative}
+[data-tilt]::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(79,155,212,.16),transparent 62%);
+  transition:opacity .5s var(--ease)}
+[data-tilt]:hover::after{opacity:1}
+.tag:hover,.fbtn:hover{box-shadow:0 10px 22px -14px rgba(39,103,148,.7)}
+.fbtn.on{background:linear-gradient(120deg,var(--navy),#20516E);border-color:transparent}
+
+/* ---------- 6. 捲動揭示：加入微散焦 ---------- */
+.rv{transform:translateY(34px);filter:blur(7px);
+  transition:opacity .9s var(--ease),transform 1s var(--ease-out),filter .9s var(--ease)}
+.rv.is-in{filter:blur(0)}
+[data-stag]>*{filter:blur(6px)}
+[data-stag].is-in>*{filter:blur(0);
+  transition:opacity .75s var(--ease) var(--d),transform .85s var(--ease-out) var(--d),filter .75s var(--ease) var(--d)}
+.mask::after{background:linear-gradient(120deg,var(--navy),var(--ink))}
+
+/* 標題逐字上升（JS 將標題切成 .sp-w，不影響原始 HTML 檔） */
+.sp-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.sp-w i{display:inline-block;font-style:normal;transform:translateY(105%);opacity:0;
+  transition:transform .85s var(--ease-out) calc(var(--i) * .04s),opacity .5s var(--ease) calc(var(--i) * .04s)}
+.rv-t.is-in .sp-w i,.is-in .rv-t .sp-w i{transform:none;opacity:1}
+
+/* ---------- 7. Hero：乾淨漸層 + 冷光暈 ---------- */
+.hero__bg::after{background:linear-gradient(100deg,rgba(8,23,34,.94) 0%,rgba(19,43,58,.82) 46%,rgba(19,43,58,.4) 100%)}
+.hero::after{content:"";position:absolute;z-index:2;pointer-events:none;right:-12%;bottom:-25%;width:70%;height:80%;
+  background:radial-gradient(closest-side,rgba(79,155,212,.2),transparent 72%);
+  animation:aurora 16s var(--ease) infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-7%,-9%,0) scale(1.14)}}
+.hero__sub{color:#BFD2E2}
+.hero__tag{background:rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+.hstat b em{color:var(--cyan)}
+
+/* ---------- 8. 數據與流程 ---------- */
+.stat-num{font-size:clamp(38px,3.6vw,52px);letter-spacing:-.02em}
+.stat-num em{color:var(--tech-soft)}
+.stat .bar{width:44px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.flow::after{background:linear-gradient(90deg,var(--tech),var(--cyan))}
+.fstep__d{box-shadow:0 6px 18px -10px rgba(16,40,56,.5)}
+.fstep:hover .fstep__d{box-shadow:0 12px 26px -10px rgba(39,103,148,.75)}
+
+/* ---------- 9. 表格與表單：潔淨無噪點 ---------- */
+.tbl{border-radius:var(--radius);overflow:hidden}
+.tbl th{background:linear-gradient(180deg,var(--navy),var(--navy-deep));letter-spacing:.05em}
+.fld input,.fld select,.fld textarea{background:var(--gray-bg);border-color:transparent}
+.fld input:focus,.fld select:focus,.fld textarea:focus{background:#fff;border-color:var(--tech-soft);
+  box-shadow:0 0 0 4px rgba(79,155,212,.14)}
+.drop{background:var(--gray-bg);border-color:#D6DEE5}
+.drop:hover,.drop.over{background:rgba(79,155,212,.06);box-shadow:0 0 0 4px rgba(79,155,212,.1)}
+
+/* ---------- 10. CTA / Footer ---------- */
+.cta{background:linear-gradient(130deg,var(--navy) 0%,var(--ink) 68%)}
+.cta__dec{border-color:rgba(79,155,212,.2);animation:ring 48s linear infinite}
+@keyframes ring{to{transform:translateY(-50%) rotate(360deg)}}
+.cta__tel svg{color:var(--cyan)}
+.ftr{background:linear-gradient(180deg,var(--navy-deep) 0%,var(--ink) 100%);position:relative}
+.ftr::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(79,155,212,.45),transparent)}
+.top{background:linear-gradient(140deg,var(--navy),#1E5375)}
+.top:hover{box-shadow:0 18px 32px -14px rgba(39,103,148,.9)}
+
+/* =========================================================
    RWD
    ========================================================= */
 @media (max-width:1199px){
@@ -749,7 +873,17 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
     transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .rv,.rv-l,.rv-r,.rv-s,[data-stag]>*{opacity:1 !important;transform:none !important}
-  .mask::after{display:none}
-  .hero h1 .ln i{transform:none}
+  .rv,.rv-l,.rv-r,.rv-s,[data-stag]>*{opacity:1 !important;transform:none !important;filter:none !important}
+  .mask::after,.hero::after{display:none}
+  .hero h1 .ln i,.sp-w i{transform:none;opacity:1}
+}
+
+/* 行動版：字級放大後，避免 Hero 內容與底部能力條重疊 */
+@media (max-width:767px){
+  .hero{min-height:96vh;padding-bottom:216px}
+  .hero__sub{font-size:15.5px;line-height:1.75;margin-bottom:26px}
+  .hero__btns .btn{padding:15px 18px;white-space:nowrap}
+  .sec-head{margin-bottom:40px}
+  .card__bd{padding:26px}
+  .ic{padding:30px 24px}
 }

@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, S } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, S } from './layout.mjs';
 import { NEWS } from './p-home.mjs';
 
 /* ============ 實績案例 ============ */
@@ -19,7 +19,7 @@ ${head2({ eyebrow: 'Case Studies', title: '實際承接的零件類型', desc: '
 ${FT.map(([k, t], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
 <div class="grid g-3" data-stag>
 ${CASES.map(([k, tag, ind, t, f, d]) => `<a class="card fitem" data-cat="${k}" href="case-detail.html">
-<div class="card__im"><span class="tagp">${tag}</span><div class="ph" style="background-image:url(assets/img/${f}.svg)"></div></div>
+<div class="card__im"><span class="tagp">${tag}</span><div class="ph" style="background-image:url(${src(f)})"></div></div>
 <div class="card__bd"><span class="card__en">${ind}</span><h3>${t}</h3><p>${d}</p>
 <span class="tlink"><span class="ul">查看案例</span>${ic.ar}</span></div></a>`).join('')}
 </div></div></section>`;
@@ -35,7 +35,7 @@ const detailBody = `<section class="sec"><div class="wrap">
 <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:56px;align-items:start">
 <div class="rv-l">${fig('shot-2', '4x3')}
 <div class="wallg rv" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
-${['shot-1', 'shot-3', 'shot-4'].map((f, i) => `<div class="it" data-lb="assets/img/${f}.svg" data-cap="製程照片 ${i + 1}"><div class="ph" style="background-image:url(assets/img/${f}.svg)"></div><div class="zi">${ic.zoom}</div></div>`).join('')}
+${['shot-1', 'shot-3', 'shot-4'].map((f, i) => `<div class="it" data-lb="${src(f)}" data-cap="製程照片 ${i + 1}"><div class="ph" style="background-image:url(${src(f)})"></div><div class="zi">${ic.zoom}</div></div>`).join('')}
 </div></div>
 <div class="rv-r" style="position:sticky;top:110px">
 <span class="card__en">半導體設備廠</span>

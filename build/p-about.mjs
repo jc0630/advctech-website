@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, S } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, S } from './layout.mjs';
 
 /* ============ 關於前行科技 ============ */
 const values = [
@@ -42,8 +42,8 @@ const aboutBody = `
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Facility', title: '廠區環境', desc: '點擊可放大檢視。', center: true })}
-<div class="wallg rv">${plant.map(([f, c]) => `<div class="it" data-lb="assets/img/${f}.svg" data-cap="${c}">
-<div class="ph" style="background-image:url(assets/img/${f}.svg)"></div>
+<div class="wallg rv">${plant.map(([f, c]) => `<div class="it" data-lb="${src(f)}" data-cap="${c}">
+<div class="ph" style="background-image:url(${src(f)})"></div>
 <div class="zi">${ic.zoom}</div><div class="cp">${c}</div></div>`).join('')}</div>
 </div></section>
 
@@ -79,8 +79,8 @@ const qBody = `
 ${head2({ eyebrow: 'Policy', title: '品質政策與認證', desc: '以可重現的製程與完整紀錄確保批次間品質一致；僅列出已實際取得的認證，申請中項目不列入。', center: true })}
 <div class="rv" style="max-width:860px;margin:0 auto 56px;text-align:center;padding:36px;background:var(--gray-bg);border-radius:var(--radius)">
 <p style="font-size:19px;color:var(--navy);line-height:1.9;margin:0">「以穩定的製程參數與完整的檢驗紀錄，<br>讓客戶每一批零件都得到相同的品質。」</p></div>
-<div class="certgrid" data-stag>${certs.map(([f, n]) => `<div class="certcard" data-lb="assets/img/${f}.svg" data-cap="${n}">
-<div class="figure figure--3x4"><div class="ph" style="background-image:url(assets/img/${f}.svg)"></div></div>
+<div class="certgrid" data-stag>${certs.map(([f, n]) => `<div class="certcard" data-lb="${src(f)}" data-cap="${n}">
+<div class="figure figure--3x4"><div class="ph" style="background-image:url(${src(f)})"></div></div>
 <div class="nm">${n}</div></div>`).join('')}</div>
 <p class="sec-desc" style="text-align:center;margin-top:24px;font-size:14px">※ 證書圖示為版面示意，上線前請替換為實際證書掃描檔。</p>
 </div></section>
@@ -94,7 +94,7 @@ ${head2({ eyebrow: 'QC Process', title: '品管流程', desc: '四階段檢驗�
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Equipment', title: '檢測設備', center: true })}
 <div class="grid g-3" data-stag>${devices.map(([t, d, f]) => `<div class="card">
-<div class="card__im"><div class="ph" style="background-image:url(assets/img/${f}.svg)"></div></div>
+<div class="card__im"><div class="ph" style="background-image:url(${src(f)})"></div></div>
 <div class="card__bd"><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
 </div></section>`;
 

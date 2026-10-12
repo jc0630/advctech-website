@@ -1,0 +1,688 @@
+/* ==========================================================================
+   modern-theme.css — 前行科技｜現代化主題層
+   風格：專業・科技・穩重・潔淨（科技深藍 × 極簡白）
+   載入順序須在 main.css 之後；所有覆寫皆以 <body class="mt"> 為作用域，
+   未加上 .mt 的頁面不受影響。
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 設計變數：色彩系統
+   ========================================================================== */
+:root{
+  /* 深色穩重基調 */
+  --mt-ink:#061420;
+  --mt-navy-900:#0A1F2E;
+  --mt-navy-800:#113040;
+  --mt-navy-700:#1A4760;
+
+  /* 潔淨科技藍 */
+  --mt-blue-700:#1E5479;
+  --mt-blue-600:#276794;
+  --mt-blue-500:#3885BD;
+  --mt-blue-400:#4F9BD4;
+  --mt-blue-300:#8FC4E7;
+  --mt-cyan:#6FD2E8;
+
+  /* 極簡白與中性階 */
+  --mt-white:#FFFFFF;
+  --mt-paper:#F6F8FA;
+  --mt-mist:#EBF0F5;
+  --mt-line:#E3E9EF;
+  --mt-line-dark:rgba(143,196,231,.16);
+
+  /* 文字階 */
+  --mt-text:#22303A;
+  --mt-text-2:#5D6B77;
+  --mt-text-3:#8D99A3;
+  --mt-on-dark:#C6D7E3;
+  --mt-on-dark-2:#90A8B9;
+
+  /* 語意別名 */
+  --mt-bg:var(--mt-white);
+  --mt-accent:var(--mt-blue-600);
+  --mt-accent-soft:var(--mt-blue-400);
+
+/* ==========================================================================
+   2. 設計變數：字體階級
+   ========================================================================== */
+  --mt-f-display:clamp(38px,5.4vw,74px);
+  --mt-f-h2:clamp(26px,3.2vw,44px);
+  --mt-f-h3:clamp(19px,1.5vw,23px);
+  --mt-f-h4:clamp(16px,1.2vw,18px);
+  --mt-f-lead:clamp(16px,1.25vw,19px);
+  --mt-f-body:16.5px;
+  --mt-f-sm:14.5px;
+  --mt-f-xs:12px;
+
+  --mt-lh-display:1.16;
+  --mt-lh-head:1.3;
+  --mt-lh-body:1.9;
+
+  --mt-ls-display:-.028em;
+  --mt-ls-head:-.018em;
+  --mt-ls-body:.012em;
+  --mt-ls-eyebrow:.26em;
+
+/* ==========================================================================
+   3. 設計變數：留白與佈局
+   ========================================================================== */
+  --mt-wrap:1280px;
+  --mt-pad:clamp(20px,4.4vw,56px);
+  --mt-sec-y:clamp(76px,9.5vw,148px);
+  --mt-sec-y-sm:clamp(56px,6.5vw,96px);
+  --mt-gap:clamp(22px,2.4vw,34px);
+  --mt-gap-lg:clamp(40px,5.6vw,92px);
+  --mt-head-mb:clamp(40px,4.6vw,72px);
+
+  --mt-r:4px;
+  --mt-r-md:10px;
+  --mt-r-lg:18px;
+  --mt-r-pill:999px;
+
+/* ==========================================================================
+   4. 設計變數：質感與動態
+   ========================================================================== */
+  --mt-sh-1:0 1px 2px rgba(10,31,46,.04),0 4px 16px rgba(10,31,46,.05);
+  --mt-sh-2:0 18px 46px -22px rgba(10,31,46,.34),0 2px 8px rgba(10,31,46,.05);
+  --mt-sh-3:0 40px 84px -34px rgba(10,31,46,.44);
+  --mt-glow:0 0 0 1px rgba(39,103,148,.16),0 26px 56px -26px rgba(39,103,148,.5);
+  --mt-hair:linear-gradient(90deg,transparent,rgba(79,155,212,.45),transparent);
+
+  --mt-e:cubic-bezier(.22,.61,.36,1);
+  --mt-e-out:cubic-bezier(.16,1,.3,1);
+  --mt-t:.38s;
+  --mt-t-lg:.7s;
+}
+
+/* ==========================================================================
+   5. 基礎排版
+   ========================================================================== */
+.mt{
+  background:var(--mt-bg);
+  color:var(--mt-text);
+  font-size:var(--mt-f-body);
+  line-height:var(--mt-lh-body);
+  letter-spacing:var(--mt-ls-body);
+}
+.mt h1,.mt h2,.mt h3,.mt h4{letter-spacing:var(--mt-ls-head);line-height:var(--mt-lh-head);color:var(--mt-navy-800)}
+.mt p{color:var(--mt-text-2)}
+.mt ::selection{background:rgba(79,155,212,.26)}
+.mt :focus-visible{outline:2px solid var(--mt-blue-400);outline-offset:3px}
+
+.mt .en{font-variant-numeric:tabular-nums}
+
+/* ==========================================================================
+   6. 佈局基元（Grid / Flex）
+   ========================================================================== */
+.mt-wrap{width:100%;max-width:var(--mt-wrap);margin:0 auto;padding-inline:var(--mt-pad)}
+
+/* 淺底區塊：以極淡的藍色光暈取代純白，避免整片死白 */
+.mt-sec{
+  position:relative;padding-block:var(--mt-sec-y);overflow:hidden;
+  background:
+    radial-gradient(820px 460px at 100% -6%,rgba(39,103,148,.055),transparent 70%),
+    radial-gradient(680px 420px at -6% 104%,rgba(111,210,232,.05),transparent 72%),
+    var(--mt-white);
+}
+.mt-sec--sm{padding-block:var(--mt-sec-y-sm)}
+
+/* 潔淨淺底：極淡的科技光暈，避免整片死白 */
+.mt-sec--paper{
+  background:
+    radial-gradient(1200px 440px at 50% -14%,rgba(39,103,148,.07),transparent 68%),
+    var(--mt-paper);
+}
+/* 深色穩重底 */
+.mt-sec--dark{
+  background:
+    radial-gradient(900px 560px at 88% -6%,rgba(79,155,212,.18),transparent 62%),
+    linear-gradient(170deg,var(--mt-navy-900) 0%,var(--mt-ink) 100%);
+  color:var(--mt-on-dark);
+}
+.mt-sec--dark h2,.mt-sec--dark h3,.mt-sec--dark h4{color:#fff}
+.mt-sec--dark p{color:var(--mt-on-dark-2)}
+
+/* 科技感分隔髮絲線 */
+.mt-sec::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--mt-hair);z-index:2;
+}
+
+/* 淺底背景織理：點陣座標網 + 製圖縱向導線，中央淡出保持潔淨 */
+.mt-sec::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85;
+  background-image:
+    radial-gradient(rgba(39,103,148,.17) 1px,transparent 1.4px),
+    repeating-linear-gradient(90deg,rgba(39,103,148,.055) 0 1px,transparent 1px 128px);
+  background-size:28px 28px,100% 100%;
+  background-position:center center,center top;
+  mask-image:radial-gradient(118% 92% at 50% 50%,transparent 30%,#000 100%);
+  -webkit-mask-image:radial-gradient(118% 92% at 50% 50%,transparent 30%,#000 100%);
+}
+.mt-sec>*{position:relative;z-index:1}
+
+/* 背景網格（極淡，僅深色區塊） */
+.mt-sec--dark::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--mt-line-dark) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--mt-line-dark) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 100%);
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent 100%);
+}
+.mt-sec--dark>*{position:relative;z-index:1}
+
+.mt-grid{display:grid;gap:var(--mt-gap)}
+.mt-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mt-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.mt-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:var(--mt-gap-lg);align-items:center}
+.mt-split--top{align-items:start}
+.mt-split--wide{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.mt-sticky{position:sticky;top:calc(var(--header-h,80px) + 40px)}
+
+.mt-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--mt-gap);flex-wrap:wrap}
+
+/* ==========================================================================
+   7. 區塊標題
+   ========================================================================== */
+.mt-head{max-width:68ch;margin-bottom:var(--mt-head-mb)}
+.mt-head--center{margin-inline:auto;text-align:center;max-width:62ch}
+.mt-head--flush{margin-bottom:0}
+
+.mt .eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:var(--mt-f-xs);font-weight:600;letter-spacing:var(--mt-ls-eyebrow);
+  text-transform:uppercase;color:var(--mt-blue-600);margin-bottom:18px;
+}
+.mt .eyebrow::before{content:"";width:36px;height:1.5px;background:linear-gradient(90deg,var(--mt-blue-600),var(--mt-cyan))}
+.mt-sec--dark .eyebrow{color:var(--mt-blue-300)}
+.mt-head--center .eyebrow{justify-content:center}
+
+.mt .sec-title{font-size:var(--mt-f-h2);letter-spacing:var(--mt-ls-head);margin:0 0 18px}
+.mt-desc{font-size:var(--mt-f-lead);line-height:1.85;color:var(--mt-text-2);margin:0}
+.mt-lead{font-size:var(--mt-f-lead);line-height:1.9;color:var(--mt-text);margin:0 0 26px}
+
+/* 細線裝飾 */
+.mt-rule{height:1px;background:linear-gradient(90deg,var(--mt-line),transparent);border:0;margin:0}
+.mt-sec--dark .mt-rule{background:linear-gradient(90deg,var(--mt-line-dark),transparent)}
+
+/* ==========================================================================
+   8. 通用按鈕
+   ========================================================================== */
+.mt .btn,.mt-btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:16px 30px;border-radius:var(--mt-r);border:1px solid transparent;
+  font-size:var(--mt-f-sm);font-weight:500;letter-spacing:.03em;line-height:1;
+  color:#fff;background:linear-gradient(118deg,var(--mt-blue-700),var(--mt-blue-500));
+  cursor:pointer;overflow:hidden;isolation:isolate;
+  box-shadow:0 10px 24px -14px rgba(39,103,148,.9);
+  transition:transform var(--mt-t) var(--mt-e-out),box-shadow var(--mt-t) var(--mt-e),
+             color var(--mt-t) var(--mt-e),border-color var(--mt-t) var(--mt-e);
+}
+/* Hover：光線自左掃過 + 微上浮 */
+.mt .btn::before,.mt-btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(118deg,var(--mt-blue-600),var(--mt-blue-400));
+  opacity:0;transition:opacity var(--mt-t) var(--mt-e);
+}
+.mt .btn::after,.mt-btn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-18deg);transition:left .75s var(--mt-e-out);
+}
+.mt .btn:hover,.mt-btn:hover{transform:translateY(-2px);box-shadow:0 20px 38px -16px rgba(39,103,148,.85)}
+.mt .btn:hover::before,.mt-btn:hover::before{opacity:1}
+.mt .btn:hover::after,.mt-btn:hover::after{left:120%}
+.mt .btn:active,.mt-btn:active{transform:translateY(0)}
+.mt .btn .ar,.mt-btn .ar{transition:transform var(--mt-t) var(--mt-e-out)}
+.mt .btn:hover .ar,.mt-btn:hover .ar{transform:translateX(4px)}
+
+/* 次要：線框 */
+.mt .btn--ghost,.mt-btn--ghost{
+  background:transparent;color:var(--mt-navy-800);border-color:var(--mt-line);box-shadow:none;
+}
+.mt .btn--ghost::before,.mt-btn--ghost::before{background:rgba(39,103,148,.06)}
+.mt .btn--ghost:hover,.mt-btn--ghost:hover{color:var(--mt-blue-600);border-color:rgba(39,103,148,.4);box-shadow:0 14px 30px -20px rgba(39,103,148,.8)}
+.mt-sec--dark .btn--ghost{color:#fff;border-color:var(--mt-line-dark)}
+.mt-sec--dark .btn--ghost:hover{color:#fff;border-color:rgba(143,196,231,.45)}
+
+/* 反白：深底上使用 */
+.mt .btn--light,.mt-btn--light{
+  background:#fff;color:var(--mt-navy-800);box-shadow:0 14px 30px -18px rgba(6,20,32,.8);
+}
+.mt .btn--light::before,.mt-btn--light::before{background:#fff}
+.mt .btn--light::after,.mt-btn--light::after{background:linear-gradient(100deg,transparent,rgba(39,103,148,.14),transparent)}
+.mt .btn--light:hover,.mt-btn--light:hover{color:var(--mt-blue-700)}
+
+.mt .btn--sm,.mt-btn--sm{padding:12px 22px;font-size:13.5px}
+
+/* 文字連結 */
+.mt-link{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:var(--mt-f-sm);font-weight:500;color:var(--mt-blue-600);
+  transition:gap var(--mt-t) var(--mt-e),color var(--mt-t) var(--mt-e);
+}
+.mt-link .ul{position:relative}
+.mt-link .ul::after{
+  content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--mt-e-out);
+}
+.mt-link:hover{gap:14px}
+.mt-link:hover .ul::after{transform:scaleX(1)}
+.mt-sec--dark .mt-link{color:var(--mt-blue-300)}
+
+/* ==========================================================================
+   9. 通用卡片
+   ========================================================================== */
+.mt .card,.mt-card{
+  position:relative;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--mt-line);border-radius:var(--mt-r-md);
+  overflow:hidden;isolation:isolate;box-shadow:var(--mt-sh-1);
+  transition:transform var(--mt-t-lg) var(--mt-e-out),box-shadow var(--mt-t-lg) var(--mt-e),
+             border-color var(--mt-t) var(--mt-e);
+}
+/* 頂部科技漸層線：hover 時展開 */
+.mt .card::before,.mt-card::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;z-index:3;
+  background:linear-gradient(90deg,var(--mt-blue-600),var(--mt-cyan));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .66s var(--mt-e-out);
+}
+.mt .card:hover,.mt-card:hover{
+  transform:translateY(-8px);box-shadow:var(--mt-glow);border-color:rgba(39,103,148,.24);
+}
+.mt .card:hover::before,.mt-card:hover::before{transform:scaleX(1)}
+
+.mt-card__im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--mt-mist)}
+.mt-card__im .ph{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:saturate(.88) contrast(1.04);
+  transform:scale(1.001);
+  transition:transform 1.1s var(--mt-e-out),filter .6s var(--mt-e);
+}
+.mt-card:hover .mt-card__im .ph,.mt .card:hover .mt-card__im .ph{transform:scale(1.07);filter:none}
+.mt-card__im::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(10,31,46,.42) 100%);
+  opacity:.85;transition:opacity .6s var(--mt-e);
+}
+.mt-card:hover .mt-card__im::after{opacity:.55}
+
+.mt-card__n{
+  position:absolute;top:16px;left:18px;z-index:3;
+  font-size:12px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.82);
+}
+.mt-card__tag{
+  position:absolute;top:14px;right:14px;z-index:3;
+  padding:6px 12px;border-radius:var(--mt-r-pill);
+  font-size:11.5px;font-weight:500;letter-spacing:.05em;color:#fff;
+  background:rgba(10,31,46,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.mt-card__bd{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,32px);flex:1}
+.mt-card__en{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mt-blue-500)}
+.mt-card__bd h3{font-size:var(--mt-f-h3);margin:0}
+.mt-card__bd p{font-size:var(--mt-f-sm);line-height:1.85;margin:0}
+.mt-card__bd .mt-link{margin-top:auto;padding-top:14px}
+
+/* ==========================================================================
+   10. 影像容器
+   ========================================================================== */
+.mt-media{position:relative;overflow:hidden;border-radius:var(--mt-r-md);background:var(--mt-mist);margin:0}
+.mt-media--4x3{aspect-ratio:4/3}
+.mt-media--1x1{aspect-ratio:1/1}
+.mt-media .ph{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:saturate(.9) contrast(1.03);
+  transition:transform 1.2s var(--mt-e-out),filter .6s var(--mt-e);
+}
+.mt-media:hover .ph{transform:scale(1.045);filter:none}
+.mt-figure{position:relative}
+/* 偏移的科技線框 */
+.mt-figure::after{
+  content:"";position:absolute;right:-18px;bottom:-18px;width:46%;height:52%;
+  border:1px solid rgba(39,103,148,.28);border-radius:var(--mt-r-md);
+  pointer-events:none;z-index:-1;
+}
+.mt-figure__spark{
+  position:absolute;left:-14px;top:-14px;width:68px;height:68px;pointer-events:none;
+  border-top:2px solid var(--mt-blue-400);border-left:2px solid var(--mt-blue-400);
+  border-radius:var(--mt-r-md) 0 0 0;opacity:.75;
+}
+
+/* ==========================================================================
+   11. 條列與數據
+   ========================================================================== */
+.mt-ticks{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.mt-ticks li{position:relative;padding-left:30px;font-size:var(--mt-f-sm);color:var(--mt-text)}
+.mt-ticks li::before{
+  content:"";position:absolute;left:0;top:.62em;width:16px;height:9px;
+  border-left:1.6px solid var(--mt-blue-500);border-bottom:1.6px solid var(--mt-blue-500);
+  transform:rotate(-45deg) translateY(-2px);
+}
+
+.mt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1)}
+.mt-stat{padding:22px clamp(14px,1.6vw,26px);background:transparent}
+.mt-stat b{
+  display:block;font-size:clamp(23px,2.3vw,32px);font-weight:700;line-height:1.1;
+  letter-spacing:-.02em;color:#fff;
+}
+.mt-stat b .stat-num,.mt-stat b>span{display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit}
+.mt-stat b em{font-style:normal;font-size:.56em;font-weight:500;color:var(--mt-cyan);margin-left:3px}
+.mt-stat span{display:block;margin-top:7px;font-size:12.5px;letter-spacing:.06em;color:var(--mt-on-dark-2)}
+
+/* ==========================================================================
+   12. Hero
+   ========================================================================== */
+.mt .hero{
+  position:relative;display:flex;align-items:center;
+  min-height:min(92vh,940px);
+  padding-top:calc(var(--header-h,80px) + clamp(48px,7vw,96px));
+  padding-bottom:clamp(150px,15vw,190px);
+  background:var(--mt-ink);overflow:hidden;
+}
+.mt .hero__bg{position:absolute;inset:0;z-index:0}
+.mt .hero__bg::after{display:none} /* 改用 .mt-hero__veil 控制遮罩，避免雙層疊加 */
+.mt-hero__veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(96deg,rgba(6,20,32,.95) 0%,rgba(10,31,46,.84) 44%,rgba(10,31,46,.34) 100%),
+    radial-gradient(70% 90% at 82% 18%,rgba(79,155,212,.26),transparent 70%);
+}
+.mt-hero__in{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:var(--mt-gap-lg);align-items:end;width:100%}
+
+.mt .hero__tag{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;
+  padding:9px 18px;border-radius:var(--mt-r-pill);
+  font-size:12.5px;letter-spacing:.1em;color:#D7E7F2;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mt .hero__tag .dot{width:7px;height:7px;border-radius:50%;background:var(--mt-cyan);box-shadow:0 0 0 4px rgba(111,210,232,.22)}
+
+.mt .hero h1{
+  font-size:var(--mt-f-display);line-height:var(--mt-lh-display);
+  letter-spacing:var(--mt-ls-display);color:#fff;margin:0 0 26px;
+}
+.mt-hero__sub{
+  max-width:60ch;font-size:var(--mt-f-lead);line-height:1.95;color:#BDD2E1;margin:0 0 38px;
+}
+.mt-hero__btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* 右側能力索引 */
+.mt-hero__idx{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.mt-hero__idx-t{
+  font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(198,215,227,.6);margin-bottom:14px;
+}
+.mt-hero__idx a{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 2px;color:#DCE9F2;font-size:15px;letter-spacing:.03em;
+  border-top:1px solid rgba(255,255,255,.12);
+  transition:color var(--mt-t) var(--mt-e),padding var(--mt-t) var(--mt-e-out);
+}
+.mt-hero__idx a:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.mt-hero__idx a::before{
+  content:"";position:absolute;left:0;right:100%;top:-1px;height:1px;
+  background:linear-gradient(90deg,var(--mt-blue-400),var(--mt-cyan));
+  transition:right .6s var(--mt-e-out);
+}
+.mt-hero__idx a .ar{opacity:.45;transition:transform var(--mt-t) var(--mt-e-out),opacity var(--mt-t) var(--mt-e)}
+.mt-hero__idx a:hover{color:#fff;padding-left:10px}
+.mt-hero__idx a:hover::before{right:0}
+.mt-hero__idx a:hover .ar{opacity:1;transform:translateX(4px)}
+
+/* 底部能力數據條（毛玻璃） */
+.mt-hero__bar{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  background:rgba(6,20,32,.52);
+  border-top:1px solid rgba(255,255,255,.12);
+  backdrop-filter:saturate(170%) blur(16px);-webkit-backdrop-filter:saturate(170%) blur(16px);
+}
+.mt-hero__bar .mt-stats{background:rgba(255,255,255,.1)}
+.mt-hero__bar .mt-stat{background:transparent}
+
+.mt .hero__dots{z-index:4}
+.mt .scrolldown{z-index:4}
+
+/* ==========================================================================
+   13. 流程（Flow）
+   ========================================================================== */
+.mt .flow{position:relative;display:grid;gap:var(--mt-gap);padding-top:8px}
+.mt .flow--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* 底層軌道線 */
+.mt .flow::before{
+  content:"";position:absolute;left:4%;right:4%;top:30px;height:1px;z-index:0;
+  background:var(--mt-line);
+}
+/* 進場時延展的科技漸層線 */
+.mt .flow::after{
+  content:"";position:absolute;left:4%;right:4%;top:30px;height:1px;z-index:1;
+  background:linear-gradient(90deg,rgba(39,103,148,.1),var(--mt-blue-400),rgba(39,103,148,.1));
+  transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--mt-e-out);
+}
+.mt .flow.is-in::after{transform:scaleX(1)}
+.mt .fstep{position:relative;z-index:1;text-align:center;padding:0 6px}
+.mt .fstep__d{
+  display:flex;align-items:center;justify-content:center;
+  width:60px;height:60px;margin:0 auto 20px;border-radius:50%;
+  font-size:16px;font-weight:600;color:var(--mt-blue-600);
+  background:#fff;border:1px solid var(--mt-line);
+  box-shadow:0 10px 26px -16px rgba(10,31,46,.55);
+  transition:transform var(--mt-t-lg) var(--mt-e-out),box-shadow var(--mt-t-lg) var(--mt-e),
+             color var(--mt-t) var(--mt-e),border-color var(--mt-t) var(--mt-e);
+}
+/* 進場後轉為深色穩重底（覆寫 main.css 的 .flow.is-in .fstep__d） */
+.mt .flow.is-in .fstep__d{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(140deg,var(--mt-navy-700),var(--mt-navy-900));
+}
+.mt .flow .fstep:hover .fstep__d{
+  transform:translateY(-6px);color:#fff;border-color:transparent;
+  background:linear-gradient(130deg,var(--mt-blue-700),var(--mt-blue-400));
+  box-shadow:0 18px 34px -14px rgba(39,103,148,.85);
+}
+.mt .fstep h4{font-size:var(--mt-f-h4);margin:0 0 7px}
+.mt .fstep p{font-size:13.5px;line-height:1.75;margin:0;color:var(--mt-text-3)}
+
+/* ==========================================================================
+   14. 認證／品質項目
+   ========================================================================== */
+.mt-certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mt-cert{
+  position:relative;display:flex;align-items:center;gap:16px;
+  padding:22px 24px;border-radius:var(--mt-r-md);
+  background:rgba(255,255,255,.045);border:1px solid var(--mt-line-dark);
+  transition:transform var(--mt-t-lg) var(--mt-e-out),background var(--mt-t) var(--mt-e),
+             border-color var(--mt-t) var(--mt-e);
+}
+.mt-cert svg{width:28px;height:28px;flex:none;color:var(--mt-blue-300)}
+.mt-cert b{display:block;font-size:15.5px;font-weight:600;color:#fff;letter-spacing:.01em}
+.mt-cert span{display:block;margin-top:4px;font-size:13px;color:var(--mt-on-dark-2)}
+.mt-cert:hover{
+  transform:translateY(-5px);background:rgba(255,255,255,.08);border-color:rgba(143,196,231,.34);
+}
+
+/* ==========================================================================
+   15. 消息列表
+   ========================================================================== */
+.mt-nlist{display:grid;border-top:1px solid var(--mt-line)}
+.mt-nrow{
+  position:relative;display:grid;
+  grid-template-columns:120px 104px minmax(0,1fr) 24px;
+  align-items:center;gap:clamp(16px,2vw,34px);
+  padding:28px 10px;border-bottom:1px solid var(--mt-line);
+  transition:padding var(--mt-t) var(--mt-e-out),background var(--mt-t) var(--mt-e);
+}
+.mt-nrow::before{
+  content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;
+  background:linear-gradient(90deg,var(--mt-blue-600),var(--mt-cyan));
+  transition:width .7s var(--mt-e-out);
+}
+.mt-nrow time{font-size:13.5px;letter-spacing:.04em;color:var(--mt-text-3)}
+.mt-nrow .mt-ncat{
+  justify-self:start;padding:5px 12px;border-radius:var(--mt-r-pill);
+  font-size:12px;color:var(--mt-blue-600);background:rgba(39,103,148,.08);
+}
+.mt-nrow h3{font-size:17px;margin:0 0 6px;transition:color var(--mt-t) var(--mt-e)}
+.mt-nrow p{font-size:14px;line-height:1.75;margin:0;color:var(--mt-text-3)}
+.mt-nrow .ar{color:var(--mt-text-3);transition:transform var(--mt-t) var(--mt-e-out),color var(--mt-t) var(--mt-e)}
+.mt-nrow:hover{padding-left:20px;background:linear-gradient(90deg,rgba(39,103,148,.045),transparent 70%)}
+.mt-nrow:hover::before{width:100%}
+.mt-nrow:hover h3{color:var(--mt-blue-700)}
+.mt-nrow:hover .ar{color:var(--mt-blue-600);transform:translateX(5px)}
+
+/* ==========================================================================
+   16. CTA
+   ========================================================================== */
+/* 改為淺色浮起式面板：與深色 Footer 拉開層次，避免兩段深色相撞 */
+.mt .cta{
+  position:relative;overflow:hidden;color:var(--mt-text);
+  padding-block:clamp(54px,6vw,92px);
+  background:
+    radial-gradient(900px 440px at 12% -10%,rgba(39,103,148,.09),transparent 70%),
+    radial-gradient(780px 440px at 94% 106%,rgba(111,210,232,.1),transparent 72%),
+    linear-gradient(180deg,var(--mt-white) 0%,var(--mt-mist) 100%);
+}
+.mt .cta::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--mt-hair);z-index:2}
+/* 淡點陣織理 */
+.mt .cta::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(39,103,148,.16) 1px,transparent 1.4px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(120% 96% at 50% 50%,transparent 38%,#000 100%);
+  -webkit-mask-image:radial-gradient(120% 96% at 50% 50%,transparent 38%,#000 100%);
+}
+.mt .cta .wrap,.mt .cta .mt-wrap{position:relative;z-index:2}
+
+.mt-cta__panel{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--mt-gap-lg);flex-wrap:wrap;
+  padding:clamp(32px,3.8vw,54px) clamp(24px,3.2vw,56px);
+  border-radius:var(--mt-r-lg);
+  border:1px solid rgba(39,103,148,.14);
+  background:linear-gradient(126deg,#FFFFFF 0%,#F1F6FB 44%,#DEEAF6 100%);
+  box-shadow:var(--mt-sh-2);
+}
+/* 面板頂端科技色帶 */
+.mt-cta__panel::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;z-index:2;
+  background:linear-gradient(90deg,var(--mt-blue-700),var(--mt-blue-400) 46%,var(--mt-cyan));
+}
+.mt-cta__panel>div{position:relative;z-index:1}
+.mt .cta h2{font-size:clamp(24px,2.6vw,36px);color:var(--mt-navy-900);margin:0 0 12px}
+.mt .cta p{color:var(--mt-text-2);margin:0;max-width:56ch}
+.mt-cta__act{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.mt-cta__tel{
+  display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:600;
+  letter-spacing:.02em;color:var(--mt-navy-900);transition:color var(--mt-t) var(--mt-e);
+}
+.mt-cta__tel svg{color:var(--mt-blue-500)}
+.mt-cta__tel:hover{color:var(--mt-blue-600)}
+/* 淺底面板上的主按鈕改回實心藍 */
+.mt-cta__panel .btn--light{
+  background:linear-gradient(126deg,var(--mt-blue-700),var(--mt-blue-500));
+  color:#fff;border-color:transparent;box-shadow:var(--mt-glow);
+}
+.mt-cta__panel .btn--light::before{background:linear-gradient(126deg,var(--mt-navy-900),var(--mt-blue-700))}
+.mt-cta__panel .btn--light::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent)}
+.mt-cta__panel .btn--light:hover{color:#fff}
+/* 旋轉的科技環 */
+.mt .cta__dec{
+  position:absolute;right:-12%;top:50%;width:380px;height:380px;z-index:0;
+  border:1px solid rgba(39,103,148,.16);border-radius:50%;
+  transform:translateY(-50%);animation:mt-ring 52s linear infinite;
+}
+.mt .cta__dec::after{
+  content:"";position:absolute;inset:16%;border:1px solid rgba(39,103,148,.1);border-radius:50%;
+}
+@keyframes mt-ring{to{transform:translateY(-50%) rotate(360deg)}}
+
+/* ==========================================================================
+   17. 捲動進場（沿用 main.js 的 .is-in 觀察器）
+   ========================================================================== */
+.mt .rv,.mt .rv-l,.mt .rv-r{
+  opacity:0;filter:blur(8px);
+  transition:opacity .9s var(--mt-e),transform 1s var(--mt-e-out),filter .9s var(--mt-e);
+}
+.mt .rv{transform:translateY(36px)}
+.mt .rv-l{transform:translateX(-36px)}
+.mt .rv-r{transform:translateX(36px)}
+.mt .rv.is-in,.mt .rv-l.is-in,.mt .rv-r.is-in{opacity:1;transform:none;filter:blur(0)}
+
+.mt [data-stag]>*{opacity:0;transform:translateY(30px);filter:blur(7px)}
+.mt [data-stag].is-in>*{
+  opacity:1;transform:none;filter:blur(0);
+  transition:opacity .8s var(--mt-e) var(--d,0s),transform .9s var(--mt-e-out) var(--d,0s),
+             filter .8s var(--mt-e) var(--d,0s);
+}
+
+.mt .flow .fstep{opacity:0;transform:translateY(26px)}
+.mt .flow.is-in .fstep{
+  opacity:1;transform:none;
+  transition:opacity .7s var(--mt-e) calc(var(--i,0) * .1s),transform .8s var(--mt-e-out) calc(var(--i,0) * .1s);
+}
+
+/* ==========================================================================
+   18. 響應式
+   ========================================================================== */
+@media (max-width:1100px){
+  .mt-hero__in{grid-template-columns:1fr;align-items:start;gap:44px}
+  .mt-hero__idx{max-width:520px}
+  .mt-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt .flow--5{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--mt-gap)}
+  .mt .flow::before,.mt .flow::after{display:none}
+}
+/* 還原 main.css 的行動版 Header 規則（本層 .btn 覆寫會蓋掉原本的隱藏） */
+@media (max-width:1023px){
+  .mt .nav,.mt .hdr__cta .btn{display:none}
+}
+@media (max-width:960px){
+  .mt-split,.mt-split--wide{grid-template-columns:1fr;gap:44px}
+  .mt-sticky{position:static}
+  .mt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-nrow{grid-template-columns:104px minmax(0,1fr) 20px}
+  .mt-nrow .mt-ncat{grid-column:1;justify-self:start}
+  .mt-cta__panel{gap:36px}
+}
+@media (max-width:767px){
+  /* 行動版：數據條改為一般流排版，避免與 Hero 內容重疊 */
+  .mt .hero{min-height:auto;display:block;padding-bottom:0}
+  .mt-hero__bar{position:static;margin-top:clamp(40px,9vw,64px)}
+  .mt-hero__in{padding-bottom:0}
+  .mt-hero__sub{font-size:15.5px;line-height:1.8;margin-bottom:30px}
+  .mt-hero__btns .btn{padding:15px 20px;white-space:nowrap}
+  .mt-hero__idx{max-width:none;margin-top:38px}
+  .mt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-stat{padding:16px 14px}
+  .mt-g2,.mt-g3{grid-template-columns:1fr}
+  .mt .flow--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-certs{grid-template-columns:1fr}
+  .mt-nrow{grid-template-columns:1fr;gap:10px;padding:22px 6px}
+  .mt-nrow .ar{display:none}
+  .mt-nrow:hover{padding-left:12px}
+  .mt-figure::after{display:none}
+  .mt-cta__panel{align-items:flex-start;gap:28px}
+  .mt .cta__dec{display:none}
+}
+@media (max-width:480px){
+  .mt .flow--5{grid-template-columns:1fr;text-align:left}
+  .mt .fstep{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;text-align:left;align-items:center}
+  .mt .fstep__d{width:52px;height:52px;margin:0}
+}
+
+/* ==========================================================================
+   19. 降低動態偏好
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  .mt .rv,.mt .rv-l,.mt .rv-r,.mt [data-stag]>*,.mt .flow .fstep{
+    opacity:1 !important;transform:none !important;filter:none !important;
+  }
+  .mt .flow::after{transform:none}
+  .mt .cta__dec{animation:none}
+  .mt .btn::after,.mt-btn::after{display:none}
+  .mt *{scroll-behavior:auto}
+}

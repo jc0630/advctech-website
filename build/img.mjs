@@ -1,6 +1,20 @@
 // 產生 SVG 佔位視覺（深藍冷色調工業意象），日後直接以同名實拍照替換即可
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, copyFileSync, rmSync } from 'fs';
+import { execFileSync } from 'child_process';
+import { FILES, PHOTO } from './photo.mjs';
 mkdirSync('assets/img', { recursive: true });
+
+// 實拍照：壓縮後輸出成 assets/img/photo-*.jpg（同一張可供多個版位共用）
+// 原圖為 5000px 以上的素材，直接上站過重；macOS 以 sips 縮至 1920px，其他平台退回原檔複製
+for (const [k, f] of Object.entries(FILES)) {
+  const out = `assets/img/photo-${k}.jpg`;
+  try {
+    execFileSync('sips', ['-Z', '1920', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70',
+      `assets/${f}`, '--out', out], { stdio: 'ignore' });
+  } catch { copyFileSync(`assets/${f}`, out); }
+}
+// 清掉已被實拍照取代的舊佔位圖
+for (const n of Object.keys(PHOTO)) rmSync(`assets/img/${n}.svg`, { force: true });
 
 const rnd = (s) => () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
@@ -70,6 +84,7 @@ function svg(name, { label = '', seed = 7, mode = 'machine' }) {
   s += `<rect width="${W}" height="${H}" fill="url(#f)"/>`;
   if (label) s += `<text x="64" y="${H - 54}" fill="#ffffff" fill-opacity=".34" font-family="Inter,sans-serif" font-size="30" letter-spacing="6">${label}</text>`;
   s += `</svg>`;
+  if (PHOTO[name]) return; // 已有實拍照，不再產生佔位圖
   writeFileSync(`assets/img/${name}.svg`, s);
 }
 

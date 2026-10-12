@@ -1,4 +1,6 @@
 // 共用元件：Header / 內頁 Banner / 詢價 CTA / Footer
+import { src } from './photo.mjs';
+export { src };
 export const S = {
   name: '前行科技股份有限公司',
   en: 'Advancing Technology',
@@ -61,14 +63,14 @@ export function head(p) {
 <meta property="og:title" content="${p.title}｜${S.name}">
 <meta property="og:description" content="${p.desc}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#173547">
+<meta name="theme-color" content="${p.mt ? '#0A1F2E' : '#173547'}">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/main.css">${p.mt ? '\n<link rel="stylesheet" href="assets/css/modern-theme.css">' : ''}
 </head>
-<body>
+<body${p.mt ? ' class="mt"' : ''}>
 <div class="load"><div class="load__m">
 <img class="load__lg" src="assets/img/logo-mark-w.png" alt="" width="104" height="70">
 <div class="load__bar"><i></i></div><div class="load__tx">${S.en}</div></div></div>
@@ -106,7 +108,7 @@ export function banner({ title, en, img, crumbs }) {
   const bc = crumbs.map((c, i) => i === crumbs.length - 1
     ? `<span>${c.t}</span>` : `<a href="${c.h}">${c.t}</a><i>／</i>`).join('');
   return `<section class="pbn">
-<div class="pbn__im" data-px=".08" style="background-image:url(assets/img/${img}.svg)"></div>
+<div class="pbn__im" data-px=".08" style="background-image:url(${src(img)})"></div>
 <div class="pbn__grid"></div>
 <div class="wrap">
 <div class="bread"><a href="index.html">首頁</a><i>／</i>${bc}</div>
@@ -118,13 +120,21 @@ export function cta(opt = {}) {
   const t = opt.title || '有代工需求？歡迎提供圖面詢價';
   const d = opt.desc || '提供 2D／3D 圖面與材料、數量需求，我們會在 2 個工作天內回覆初步評估。';
   const q = opt.type ? `?type=${opt.type}` : '';
+  const act = `<a class="${opt.mt ? 'mt-cta__tel' : 'cta__tel'} en" href="${S.telHref}">${ic.tel}${S.tel}</a>
+<a class="btn btn--light" href="contact.html${q}#inquiry" data-mag>立即詢價${ic.ar}</a>`;
+  // 現代化主題：改為淺色浮起式面板，與深色 Footer 拉開層次
+  if (opt.mt) return `<section class="cta">
+<div class="mt-wrap">
+<div class="mt-cta__panel rv">
+<div class="cta__dec"></div>
+<div><h2>${t}</h2><p>${d}</p></div>
+<div class="mt-cta__act">${act}</div>
+</div></div></section>`;
   return `<section class="cta"><div class="cta__grid"></div><div class="cta__dec"></div>
 <div class="wrap">
 <div><h2>${t}</h2><p>${d}</p></div>
-<div class="cta__act">
-<a class="cta__tel en" href="${S.telHref}">${ic.tel}${S.tel}</a>
-<a class="btn btn--light" href="contact.html${q}#inquiry" data-mag>立即詢價${ic.ar}</a>
-</div></div></section>`;
+<div class="cta__act">${act}</div>
+</div></section>`;
 }
 
 export function footer() {
@@ -154,7 +164,7 @@ ${col('網站地圖', [NAV[1], { t: '材料代工', h: 'services-material.html' 
 
 // 小工具
 export const fig = (img, ratio = '4x3', cap = '') =>
-  `<div class="figure figure--${ratio} mask"><div class="ph" style="background-image:url(assets/img/${img}.svg)"></div>${cap ? `<div class="figcap">${cap}</div>` : ''}</div>`;
+  `<div class="figure figure--${ratio} mask"><div class="ph" style="background-image:url(${src(img)})"></div>${cap ? `<div class="figcap">${cap}</div>` : ''}</div>`;
 
 export const head2 = ({ eyebrow, title, desc, center }) =>
   `<div class="sec-head${center ? ' center' : ''}"><div class="eyebrow en">${eyebrow}</div>

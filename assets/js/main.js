@@ -71,9 +71,30 @@
     });
   }
 
+  /* ---------- 3.5 視覺增強：高光目標與標題逐字（不改動原始 HTML 檔） ---------- */
+  function enhance() {
+    $$('.card,.ic,.certcard,.chk li,.cert').forEach(function (e) {
+      if (!e.hasAttribute('data-tilt')) e.setAttribute('data-tilt', '');
+    });
+    // 補上捲動揭示的區塊（原本沒有 .rv 的長內容）
+    $$('.tbl-wrap,.nlist,.faq,.filters,.form,.cinfo,.map').forEach(function (e) {
+      if (!e.classList.contains('rv')) e.classList.add('rv');
+    });
+    if (reduce) return;
+    $$('h2.sec-title,.cap h3,.cta h2').forEach(function (h) {
+      if (h.children.length || !h.textContent.trim()) return;
+      h.classList.add('rv-t');
+      h.innerHTML = h.textContent.trim().split('').map(function (c, i) {
+        if (c === ' ') return ' ';
+        c = c.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<span class="sp-w" style="--i:' + i + '"><i>' + c + '</i></span>';
+      }).join('');
+    });
+  }
+
   /* ---------- 4. 捲動揭示 ---------- */
   function reveal() {
-    var els = $$('.rv,.rv-l,.rv-r,.rv-s,.mask,[data-stag],.flow,.sec-head,.cap__im,[data-count]');
+    var els = $$('.rv,.rv-l,.rv-r,.rv-s,.rv-t,.mask,[data-stag],.flow,.sec-head,.cap__im,[data-count]');
     if (!('IntersectionObserver' in window) || reduce) {
       els.forEach(function (e) { e.classList.add('is-in'); });
       $$('[data-count]').forEach(function (e) { e.textContent = e.getAttribute('data-count'); });
@@ -259,11 +280,18 @@
   function tilt() {
     if (reduce || window.matchMedia('(hover:none)').matches) return;
     $$('[data-tilt]').forEach(function (c) {
+      var raf = 0, mx = 50, my = 50;
       c.addEventListener('mousemove', function (e) {
         var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-        c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-      });
+        mx = (e.clientX - r.left) / r.width * 100;
+        my = (e.clientY - r.top) / r.height * 100;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          c.style.setProperty('--mx', mx + '%');
+          c.style.setProperty('--my', my + '%');
+        });
+      }, { passive: true });
     });
   }
 
@@ -304,6 +332,6 @@
     }, { passive: true });
   }
 
-  loader(); header(); mobileNav(); reveal(); hero(); faq();
+  loader(); header(); mobileNav(); enhance(); reveal(); hero(); faq();
   filters(); lightbox(); form(); magnetic(); tilt(); anchors(); parallax();
 })();

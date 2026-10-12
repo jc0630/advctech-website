@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src } from './layout.mjs';
 
 /* ---------- 三大分類資料 ---------- */
 export const CAPS = [
@@ -182,7 +182,7 @@ const prodImg = (p) => `p-${p.id}`;
 
 /* 產品卡片（分類頁與相關產品共用） */
 const pcard = (p) => `<a class="card" href="${prodFile(p)}">
-<div class="card__im"><div class="ph" style="background-image:url(assets/img/${prodImg(p)}.svg)"></div></div>
+<div class="card__im"><div class="ph" style="background-image:url(${src(prodImg(p))})"></div></div>
 <div class="card__bd"><span class="card__en">${p.en}</span><h3>${p.t}</h3><p>${p.desc}</p>
 <span class="tlink"><span class="ul">產品介紹</span>${ic.ar}</span></div></a>`;
 
@@ -230,15 +230,15 @@ ${head2({ eyebrow: 'Applications', title: '應用領域', desc: '以下為目前
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Gallery', title: '製程照片', desc: '點擊可放大檢視。', center: true })}
-<div class="wallg rv">${photos.map((p, i) => `<div class="it" data-lb="assets/img/${p}.svg" data-cap="${c.t}｜製程照片 ${i + 1}">
-<div class="ph" style="background-image:url(assets/img/${p}.svg)"></div>
+<div class="wallg rv">${photos.map((p, i) => `<div class="it" data-lb="${src(p)}" data-cap="${c.t}｜製程照片 ${i + 1}">
+<div class="ph" style="background-image:url(${src(p)})"></div>
 <div class="zi">${ic.zoom}</div><div class="cp">${c.t}｜製程照片 ${i + 1}</div></div>`).join('')}</div>
 </div></section>
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Other Categories', title: '其他分類', center: true })}
 <div class="grid g-2" data-stag>${others.map(o => `<a class="card" href="${o.file}">
-<div class="card__im" style="aspect-ratio:21/9"><div class="ph" style="background-image:url(assets/img/${o.img}.svg)"></div></div>
+<div class="card__im" style="aspect-ratio:21/9"><div class="ph" style="background-image:url(${src(o.img)})"></div></div>
 <div class="card__bd"><span class="card__en">${o.en}</span><h3>${o.t}</h3><p>${o.desc}</p>
 <span class="tlink"><span class="ul">查看分類</span>${ic.ar}</span></div></a>`).join('')}</div>
 </div></section>`;
