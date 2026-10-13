@@ -38,7 +38,7 @@
   --mt-on-dark-2:#90A8B9;
 
   /* 語意別名 */
-  --mt-bg:var(--mt-white);
+  --mt-bg:var(--ground);          /* 與內頁共用同一張紙，見 main.css「連續背景」 */
   --mt-accent:var(--mt-blue-600);
   --mt-accent-soft:var(--mt-blue-400);
 
@@ -116,48 +116,27 @@
    ========================================================================== */
 .mt-wrap{width:100%;max-width:var(--mt-wrap);margin:0 auto;padding-inline:var(--mt-pad)}
 
-/* 淺底區塊：以極淡的藍色光暈取代純白，避免整片死白 */
-.mt-sec{
-  position:relative;padding-block:var(--mt-sec-y);overflow:hidden;
-  background:
-    radial-gradient(820px 460px at 100% -6%,rgba(39,103,148,.055),transparent 70%),
-    radial-gradient(680px 420px at -6% 104%,rgba(111,210,232,.05),transparent 72%),
-    var(--mt-white);
-}
+/* 淺底區塊一律不畫底，共用 body 的紙色 —— 與內頁同一套「一張紙」。
+   原本每個區塊各自鋪白底與光暈，上下留邊，捲動時會被一段段切開。 */
+.mt-sec{position:relative;padding-block:var(--mt-sec-y);overflow:hidden}
 .mt-sec--sm{padding-block:var(--mt-sec-y-sm)}
+.mt-sec--paper{background:none}
 
-/* 潔淨淺底：極淡的科技光暈，避免整片死白 */
-.mt-sec--paper{
-  background:
-    radial-gradient(1200px 440px at 50% -14%,rgba(39,103,148,.07),transparent 68%),
-    var(--mt-paper);
-}
-/* 深色穩重底 */
+/* 深色區塊是刻意的重音，允許硬切：平塗深藍，上下緣各一條髮絲線宣告分段。
+   髮絲線用 background-image 疊在底色上，省掉一組偽元素（::after 留給網格）。 */
 .mt-sec--dark{
-  background:
-    radial-gradient(900px 560px at 88% -6%,rgba(79,155,212,.18),transparent 62%),
-    linear-gradient(170deg,var(--mt-navy-900) 0%,var(--mt-ink) 100%);
+  background-color:var(--mt-navy-900);
+  background-image:var(--mt-hair),var(--mt-hair);
+  background-repeat:no-repeat;
+  background-size:100% 1px;
+  background-position:top left,bottom left;
   color:var(--mt-on-dark);
 }
 .mt-sec--dark h2,.mt-sec--dark h3,.mt-sec--dark h4{color:#fff}
 .mt-sec--dark p{color:var(--mt-on-dark-2)}
 
-/* 科技感分隔髮絲線 */
-.mt-sec::before{
-  content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--mt-hair);z-index:2;
-}
-
-/* 淺底背景織理：點陣座標網 + 製圖縱向導線，中央淡出保持潔淨 */
-.mt-sec::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85;
-  background-image:
-    radial-gradient(rgba(39,103,148,.17) 1px,transparent 1.4px),
-    repeating-linear-gradient(90deg,rgba(39,103,148,.055) 0 1px,transparent 1px 128px);
-  background-size:28px 28px,100% 100%;
-  background-position:center center,center top;
-  mask-image:radial-gradient(118% 92% at 50% 50%,transparent 30%,#000 100%);
-  -webkit-mask-image:radial-gradient(118% 92% at 50% 50%,transparent 30%,#000 100%);
-}
+/* 淺底區塊不再有自己的髮絲線與點陣織理：
+   髮絲線本身就是切線，織理則由 body 那層固定格線統一提供。 */
 .mt-sec>*{position:relative;z-index:1}
 
 /* 背景網格（極淡，僅深色區塊） */
