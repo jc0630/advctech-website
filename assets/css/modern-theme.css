@@ -514,7 +514,7 @@
    和其他淺色區塊一樣坐在那張紙上。 */
 .mt .cta{
   position:relative;color:var(--mt-text);
-  padding-block:clamp(54px,6vw,92px);
+  padding-block:var(--mt-sec-y);   /* 與其他區塊同一個間距，不另外放大 */
 }
 .mt .cta .wrap,.mt .cta .mt-wrap{position:relative;z-index:2}
 
