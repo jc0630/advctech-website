@@ -32,6 +32,7 @@ export const NAV = [
 
 export const ic = {
   ar: '<svg class="ar" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>',
+  arL: '<svg class="ar" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8H3M7 4L3 8l4 4"/></svg>',
   cv: '<svg class="cv" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 2l5 4 5-4"/></svg>',
   tel: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2h3l1.5 3.5L5.8 7a9 9 0 004 4l1.5-1.7L15 11v3a1 1 0 01-1 1A12 12 0 012 3a1 1 0 011-1z"/></svg>',
   mail: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M2 4l6 4.5L14 4"/></svg>',
@@ -55,6 +56,13 @@ const fi = {
   scope: '<circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.2 15.2L21 21"/><path d="M7.9 10.7l1.9 1.9 3.5-3.6"/>',
   box: '<path d="M21 8.2v7.6a1.6 1.6 0 01-.85 1.42l-7.4 4a1.6 1.6 0 01-1.5 0l-7.4-4A1.6 1.6 0 013 15.8V8.2a1.6 1.6 0 01.85-1.42l7.4-4a1.6 1.6 0 011.5 0l7.4 4A1.6 1.6 0 0121 8.2z"/><path d="M3.35 7.3L12 12l8.65-4.7M12 21.3V12"/>',
   clip: '<path d="M9.2 4.6H6.9A1.8 1.8 0 005.1 6.4v13.3a1.8 1.8 0 001.8 1.8h10.2a1.8 1.8 0 001.8-1.8V6.4a1.8 1.8 0 00-1.8-1.8h-2.3"/><rect x="9.2" y="2.7" width="5.6" height="3.7" rx="1.1"/><path d="M9 13.3l2.2 2.2 4.1-4.2"/>',
+  /* 經營理念五張卡各自的圖示。原本五張共用同一個盾牌，只是換個號碼，
+     等於沒有圖示；這五個各自對應一句話的意思，不是同一形狀換色。 */
+  focus: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.1"/><path d="M12 1.6v3.1M12 19.3v3.1M22.4 12h-3.1M4.7 12H1.6"/>',
+  talk: '<path d="M14.6 4.2H5.3A2.3 2.3 0 003 6.5v5.3a2.3 2.3 0 002.3 2.3h.8v3.3l3.7-3.3h4.8a2.3 2.3 0 002.3-2.3V6.5a2.3 2.3 0 00-2.3-2.3z"/><path d="M19.1 9.1A2.3 2.3 0 0121 11.4v4.4a2.3 2.3 0 01-1.6 2.2v2.6l-3-2.4"/>',
+  trace: '<path d="M20.6 12a8.6 8.6 0 11-2.7-6.2"/><path d="M21 3.3v4.4h-4.4"/><path d="M12 7.5V12l3.1 1.9"/>',
+  flex: '<path d="M3.4 7h5.9M15.1 7H20.6M3.4 17h4.2M13.4 17h7.2"/><circle cx="12.2" cy="7" r="2.6"/><circle cx="10.5" cy="17" r="2.6"/>',
+  bond: '<circle cx="8.8" cy="12" r="5.4"/><circle cx="15.2" cy="12" r="5.4"/>',
 };
 export const fico = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${fi[k]}</svg>`;
@@ -108,6 +116,48 @@ export const ncards = (items, { filter = false } = {}) =>
 <div class="ncard__hd"><time class="en">${d.replace(/-/g, '.')}</time><span class="ncat">${c}</span></div>
 <h3>${t}</h3><p>${s}</p>
 <span class="ncard__go"><span class="ul">閱讀內容</span>${ic.ar}</span></a>`).join('\n')}</div>`;
+
+/* --- 以下兩個元件共用 main.js 的 syncSwitch()：
+   根節點標 data-sync，每一組要同步切換的內容標 data-sync-g（子元素即各張），
+   data-sync-b 是切換鈕、data-sync-p／n 是上下張、data-sync-i 是「01 / 04」計數。
+   各張一律疊在同一個 grid 格內以 .is-on 切換，容器高度取最高的一張，
+   切換時版面不會上下跳動 —— 與 flow()／deck() 同一套作法。 */
+
+/**
+ * 圖片輪播：上方一張大圖，下方一排等尺寸縮圖。
+ * 點縮圖切換主圖，主圖左右兩側有上一張／下一張，主圖本身仍可點開燈箱。
+ * items: [{ img, cap }]
+ */
+export const gal = (items) => `<div class="gal" data-sync>
+<div class="gal__main">
+<div class="gal__ims" data-sync-g>${items.map((o, i) => `<div class="gal__im${i === 0 ? ' is-on' : ''}" data-lb="${src(o.img)}" data-cap="${o.cap}"${i === 0 ? '' : ' hidden'}>
+<div class="ph" style="background-image:url(${src(o.img)})"></div><div class="gal__cp">${o.cap}</div></div>`).join('')}</div>
+<span class="gal__i en" data-sync-i>01 / ${two(items.length)}</span>
+<button class="gal__nav pv" type="button" data-sync-p aria-label="上一張">${ic.arL}</button>
+<button class="gal__nav nx" type="button" data-sync-n aria-label="下一張">${ic.ar}</button>
+</div>
+<div class="gal__ths" role="tablist">${items.map((o, i) => `<button class="gal__th" type="button" role="tab" data-sync-b
+aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" aria-label="${o.cap}"><span class="ph" style="background-image:url(${src(o.img)})"></span></button>`).join('')}</div>
+</div>`;
+
+/**
+ * 圖文輪播：左側圖片、右側文字，切換時標題與說明同步更新。
+ * 右側的清單本身就是切換鈕，讓「這張圖對應這段文字」一眼看得出來。
+ * items: [{ img, t, d }]
+ */
+export const shw = (items) => `<div class="shw" data-sync>
+<div class="shw__media">
+<div class="shw__ims" data-sync-g>${items.map((o, i) => `<div class="shw__im${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' hidden'}><div class="ph" style="background-image:url(${src(o.img)})"></div></div>`).join('')}</div>
+<div class="shw__ctl">
+<button class="shw__nav" type="button" data-sync-p aria-label="上一項">${ic.arL}</button>
+<span class="shw__i en" data-sync-i>01 / ${two(items.length)}</span>
+<button class="shw__nav" type="button" data-sync-n aria-label="下一項">${ic.ar}</button>
+</div></div>
+<div class="shw__tx">
+<div class="shw__ps" data-sync-g>${items.map((o, i) => `<div class="shw__p${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' hidden'}><h3>${o.t}</h3><p>${o.d}</p></div>`).join('')}</div>
+<div class="shw__tabs" role="tablist">${items.map((o, i) => `<button class="shw__tab" type="button" role="tab" data-sync-b
+aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="shw__tn en">${two(i + 1)}</span>${o.t}</button>`).join('')}</div>
+</div></div>`;
 
 // 標誌圖檔由 build/logo.mjs 從「assets/前行 logo.png」裁切產生
 export const logo = (dark) =>

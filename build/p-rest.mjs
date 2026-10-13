@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, src, S, ncards } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, S, ncards, gal } from './layout.mjs';
 import { NEWS } from './p-home.mjs';
 
 /* ============ 實績案例 ============ */
@@ -18,10 +18,11 @@ ${head2({ eyebrow: 'Case Studies', title: '實際承接的零件類型', desc: '
 <div class="filters" data-filter-group style="justify-content:center">
 ${FT.map(([k, t], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
 <div class="grid g-3" data-stag>
-${CASES.map(([k, tag, ind, t, f, d]) => `<a class="card fitem" data-cat="${k}" href="case-detail.html">
-<div class="card__im"><span class="tagp">${tag}</span><div class="ph" style="background-image:url(${src(f)})"></div></div>
-<div class="card__bd"><span class="card__en">${ind}</span><h3>${t}</h3><p>${d}</p>
-<span class="tlink"><span class="ul">查看案例</span>${ic.ar}</span></div></a>`).join('')}
+${CASES.map(([k, tag, ind, t, f, d]) => `<a class="ccard fitem" data-cat="${k}" href="case-detail.html">
+<div class="ph" style="background-image:url(${src(f)})"></div>
+<span class="ccard__tag">${tag}</span>
+<div class="ccard__bd"><span class="ccard__en">${ind}</span><h3>${t}</h3><p>${d}</p>
+<span class="ccard__go">查看案例${ic.ar}</span></div></a>`).join('')}
 </div></div></section>`;
 
 writeFileSync('cases.html', head({ title: '實績案例', desc: '前行科技射出代工實績案例：大型機台射出、氟樹脂射出與特殊材料射出的實際零件類型與製程說明。' })
@@ -31,13 +32,16 @@ writeFileSync('cases.html', head({ title: '實績案例', desc: '前行科技射
 
 /* ============ 案例內頁 ============ */
 const info = [['產業別', '半導體設備'], ['材料', 'PP（玻纖強化）'], ['製程', '大型機台射出成型'], ['後加工', '去毛邊、尺寸全檢'], ['數量級距', '中量多批次']];
+const shots = [
+  { img: 'shot-2', cap: '整件成型後的載具本體' },
+  { img: 'shot-1', cap: '圖面檢討與肋位配置' },
+  { img: 'shot-3', cap: '量產成型與取件' },
+  { img: 'shot-4', cap: '關鍵尺寸量測' },
+];
 const detailBody = `<section class="sec"><div class="wrap">
-<div class="grid" style="grid-template-columns:1.25fr 1fr;gap:56px;align-items:start">
-<div class="rv-l">${fig('shot-2', '4x3')}
-<div class="wallg rv" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
-${['shot-1', 'shot-3', 'shot-4'].map((f, i) => `<div class="it" data-lb="${src(f)}" data-cap="製程照片 ${i + 1}"><div class="ph" style="background-image:url(${src(f)})"></div><div class="zi">${ic.zoom}</div></div>`).join('')}
-</div></div>
-<div class="rv-r" style="position:sticky;top:110px">
+<div class="cdt">
+<div class="rv-l">${gal(shots)}</div>
+<div class="rv-r cdt__side">
 <span class="card__en">半導體設備廠</span>
 <h2 class="sec-title" style="font-size:28px">大型載具結構件</h2>
 <table class="tbl" style="margin-top:24px"><tbody>
@@ -106,18 +110,19 @@ const sel = (n, label, opts, req) => `<div class="fld"><label for="${n}">${label
 const txt = (n, label, ph, req, type = 'text') => `<div class="fld"><label for="${n}">${label}${req ? '<span class="req">*</span>' : ''}</label>
 <input id="${n}" name="${n}" type="${type}" placeholder="${ph}"${req ? ' required' : ''}></div>`;
 
+/* 左欄資訊＋地圖、右欄表單。原本是上下兩個區塊，頁面長度多出一倍，
+   而且要填表的人得先捲過整段聯絡資訊才看得到欄位。 */
 const contactBody = `
-<section class="sec"><div class="wrap split" style="align-items:start">
+<section class="sec" id="inquiry"><div class="wrap cx">
 <div class="rv-l">${head2({ eyebrow: 'Contact', title: '聯絡資訊' })}
 <ul class="cinfo">${cinfo.map(([i, k, v]) => `<li><span class="ico">${i}</span><div><b>${k}</b><p>${v}</p></div></li>`).join('')}</ul>
-<p class="sec-desc" style="margin-top:24px">交通方式：國道下交流道後約 10 分鐘車程，廠區備有訪客停車位。來訪前請先來電確認，以便安排接待人員。</p></div>
-<div class="rv-r"><div class="map"><div class="ph" style="background-image:url(assets/img/contact.svg)"></div>
-<div class="figcap">Google 地圖嵌入位置｜上線時替換為實際地址的 iframe</div></div></div>
-</div></section>
+<div class="map"><div class="ph" style="background-image:url(assets/img/contact.svg)"></div>
+<div class="figcap">Google 地圖嵌入位置｜上線時替換為實際地址的 iframe</div></div>
+<p class="sec-desc" style="margin-top:20px;font-size:14.5px">交通方式：國道下交流道後約 10 分鐘車程，廠區備有訪客停車位。來訪前請先來電確認，以便安排接待人員。</p></div>
 
-<section class="sec sec--gray" id="inquiry"><div class="wrap" style="max-width:960px">
-${head2({ eyebrow: 'Inquiry', title: '詢價表單', desc: '請盡量填寫完整資訊，我們會在 2 個工作天內回覆初步評估。', center: true })}
-<form class="form rv" data-inquiry novalidate>
+<div class="rv-r"><div class="cx__form">
+${head2({ eyebrow: 'Inquiry', title: '詢價表單', desc: '請盡量填寫完整資訊，我們會在 2 個工作天內回覆初步評估。' })}
+<form class="form" data-inquiry novalidate>
 ${txt('company', '公司名稱', '例：○○股份有限公司', true)}
 ${txt('name', '聯絡人', '姓名', true)}
 ${txt('tel', '聯絡電話', '含分機', true, 'tel')}
@@ -131,7 +136,8 @@ ${txt('qty', '預估數量', '例：試作 50 件、年需求 5,000 件')}
 <div class="formnote">${ic.lock}<span>圖面請於送出後以 Email 寄至 <a class="en" href="mailto:${S.mail}">${S.mail}</a>（STEP、IGES、DWG、PDF 皆可）。您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露；如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
 <div class="fld fld--full"><button class="btn" type="submit" style="width:100%" data-mag>送出詢價${ic.ar}</button></div>
 </form>
-<p class="sec-desc" style="text-align:center;margin-top:20px;font-size:14px">※ 此表單為前端示範，上線前需串接後端收件程式或表單服務。</p>
+<p class="cx__note">※ 此表單為前端示範，上線前需串接後端收件程式或表單服務。</p>
+</div></div>
 </div></section>`;
 
 writeFileSync('contact.html', head({ title: '聯絡我們', desc: '前行科技聯絡資訊與線上詢價表單，提供圖面、材料與數量需求，我們將於 2 個工作天內回覆初步評估。' })

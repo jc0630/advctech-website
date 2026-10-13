@@ -17,11 +17,17 @@ const shortcuts = [
   ['特殊材料射出', 'products-special.html'],
 ];
 
+/* 四大數據：原本壓在 Hero 底部的毛玻璃長條，只有數字與一行標籤。
+   獨立成區塊後每筆補一句說明，數字／標題／說明三層各自有字級。 */
 const stats = [
-  ['<span class="stat-num" data-count="3">3</span><em>大</em>', '核心射出能力'],
-  ['<span class="en" data-count="1200">0</span><em>T</em>', '最大鎖模噸數'],
-  ['<span class="en" data-count="15">0</span><em>+</em>', '年製造經驗'],
-  ['ISO<em> 9001</em>', '品質管理系統'],
+  ['<span class="en" data-count="3">0</span><em>大</em>', '核心射出能力',
+    '大型機台、鐵弗龍與特殊材料三條產線並行。'],
+  ['<span class="en" data-count="1200">0</span><em>T</em>', '最大鎖模噸數',
+    '可承接大投影面積與厚肉結構件的成型需求。'],
+  ['<span class="en" data-count="15">0</span><em>年+</em>', '製造經驗',
+    '累積各類工程塑膠的成型條件與試模數據。'],
+  ['ISO<em>9001</em>', '品質管理系統',
+    '四階段檢驗，每批次留存量測與成型紀錄。'],
 ];
 
 const hero = `<section class="hero">
@@ -49,12 +55,15 @@ ${shortcuts.map(([t, h]) => `<a href="${h}">${t}${ic.ar}</a>`).join('\n')}
 </nav>
 </div>
 
-<div class="mt-hero__bar"><div class="mt-wrap">
-<div class="mt-stats">
-${stats.map(([n, c]) => `<div class="mt-stat"><b>${n}</b><span>${c}</span></div>`).join('\n')}
-</div>
-</div></div>
 </section>`;
+
+const nums = `<section class="mt-sec mt-sec--sm" id="numbers">
+<div class="mt-wrap">
+${mhead({ eyebrow: 'By the Numbers', title: '以數據說明製造條件', desc: '以下為現階段的設備與制度現況，實際可承接範圍以圖面評估結果為準。', mod: ' mt-head--center' })}
+<div class="mt-nums rv">
+${stats.map(([n, t, d], i) => `<div class="mt-num" style="--i:${i}"><b>${n}</b><strong>${t}</strong><span>${d}</span></div>`).join('\n')}
+</div>
+</div></section>`;
 
 const about = `<section class="mt-sec" id="about">
 <div class="mt-wrap mt-split">
@@ -163,7 +172,7 @@ writeFileSync('index.html',
   })
   + header('index.html')
   + '\n<main>\n'
-  + [hero, about, products, service, quality, caseSec, news, cta({ mt: true })].join('\n\n')
+  + [hero, nums, about, products, service, quality, caseSec, news, cta({ mt: true })].join('\n\n')
   + '\n</main>\n'
   + footer());
 console.log('index.html');

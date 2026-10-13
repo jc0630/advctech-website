@@ -233,6 +233,47 @@
     });
   }
 
+  /* ---------- 7.7 同步切換器（圖片輪播 gal／圖文輪播 shw） ----------
+     一個根節點（data-sync）底下可以有好幾組要同步切換的內容（data-sync-g），
+     例如 shw 的「圖片」與「文字」各一組，切換時一起換到同一個索引，
+     圖與文才不會對不上。hidden 屬性是給未載入 JS 的狀態用的，接管後移除。 */
+  function syncSwitch() {
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    $$('[data-sync]').forEach(function (r) {
+      var gs = $$('[data-sync-g]', r).map(function (g) {
+        return Array.prototype.slice.call(g.children);
+      });
+      if (!gs.length || gs[0].length < 2) return;
+      var n = gs[0].length;
+      var bs = $$('[data-sync-b]', r), idx = $('[data-sync-i]', r), cur = 0;
+      gs.forEach(function (g) { g.forEach(function (s) { s.removeAttribute('hidden'); }); });
+      function go(k) {
+        k = (k + n) % n;
+        if (k === cur) return;
+        gs.forEach(function (g) {
+          if (g[cur]) g[cur].classList.remove('is-on');
+          if (g[k]) g[k].classList.add('is-on');
+        });
+        if (bs[cur]) { bs[cur].setAttribute('aria-selected', 'false'); bs[cur].tabIndex = -1; }
+        if (bs[k]) { bs[k].setAttribute('aria-selected', 'true'); bs[k].tabIndex = 0; }
+        cur = k;
+        if (idx) idx.textContent = two(cur + 1) + ' / ' + two(n);
+      }
+      bs.forEach(function (b, k) {
+        b.addEventListener('click', function () { go(k); });
+        b.addEventListener('keydown', function (e) {
+          var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+            : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+          if (!d) return;
+          e.preventDefault(); go(cur + d); bs[cur].focus();
+        });
+      });
+      var p = $('[data-sync-p]', r), nx = $('[data-sync-n]', r);
+      if (p) p.addEventListener('click', function () { go(cur - 1); });
+      if (nx) nx.addEventListener('click', function () { go(cur + 1); });
+    });
+  }
+
   /* ---------- 8. 篩選 ---------- */
   function filters() {
     $$('[data-filter-group]').forEach(function (g) {
@@ -382,5 +423,5 @@
   }
 
   loader(); header(); mobileNav(); enhance(); reveal(); hero(); faq();
-  flowTabs(); decks(); filters(); lightbox(); form(); magnetic(); tilt(); anchors(); parallax();
+  flowTabs(); decks(); syncSwitch(); filters(); lightbox(); form(); magnetic(); tilt(); anchors(); parallax();
 })();
