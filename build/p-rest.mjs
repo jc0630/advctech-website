@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, src, S } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, S, ncards } from './layout.mjs';
 import { NEWS } from './p-home.mjs';
 
 /* ============ 實績案例 ============ */
@@ -62,13 +62,9 @@ writeFileSync('case-detail.html', head({ title: '大型載具結構件｜實績�
 
 /* ============ 最新消息 ============ */
 const NF = [['all', '全部'], ['公司消息', '公司消息'], ['展覽活動', '展覽活動'], ['技術專欄', '技術專欄']];
-const newsBody = `<section class="sec"><div class="wrap" style="max-width:1000px">
+const newsBody = `<section class="sec"><div class="wrap">
 <div class="filters" data-filter-group>${NF.map(([k, t], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
-<div class="nlist" data-stag>
-${NEWS.map(([d, c, t, s]) => `<a class="nrow fitem" data-cat="${c}" href="news-detail.html">
-<time class="en">${d.replace(/-/g, '.')}</time><span class="ncat">${c}</span>
-<div><h3>${t}</h3><p>${s}</p></div>${ic.ar}</a>`).join('')}
-</div>
+${ncards(NEWS, { filter: true })}
 <div style="display:flex;justify-content:center;gap:10px;margin-top:48px">
 <button class="fbtn on">1</button><button class="fbtn">2</button><button class="fbtn">下一頁 ›</button></div>
 </div></section>`;

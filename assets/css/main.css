@@ -24,7 +24,7 @@
   --gut:28px;
   --radius:6px;
   --radius-lg:12px;
-  --sp-sec:124px;
+  --sp-sec:88px;
 
   /* 流體字級 */
   --fs-h2:clamp(27px,3.1vw,42px);
@@ -99,7 +99,7 @@ ul{margin:0;padding:0;list-style:none}
 .g-4{grid-template-columns:repeat(4,1fr)}
 
 /* ---------- Section head ---------- */
-.sec-head{margin-bottom:56px;max-width:720px}
+.sec-head{margin-bottom:44px;max-width:720px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
@@ -582,20 +582,37 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 .fitem.anim{opacity:0;transform:translateY(16px)}
 
 /* =========================================================
-   最新消息列表
+   最新消息卡片
+   原本是一行一則的橫列（.nrow），日期與分類各佔一欄、標題擠在右邊，
+   讀起來像表格。改成卡片後與全站其他區塊同一套語彙，也撐得起首頁。
+   消息沒有配圖，層次改由「日期＋分類」的卡片頭與 hover 頂邊負責。
    ========================================================= */
-.nlist{border-top:1px solid var(--line)}
-.nrow{display:grid;grid-template-columns:120px 110px 1fr auto;gap:24px;align-items:center;
-  padding:26px 8px;border-bottom:1px solid var(--line);transition:background .4s var(--ease),padding-left .4s var(--ease)}
-.nrow:hover{background:#fff;padding-left:20px}
-.nrow time{font-size:14.5px;color:var(--muted);letter-spacing:.03em}
+.ncards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.ncard{position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 28px 26px;
+  transition:transform .5s var(--ease-out),box-shadow .5s var(--ease),border-color .4s var(--ease)}
+.ncard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--tech),var(--cyan));
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease-out)}
+.ncard:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:#C9D3DF}
+.ncard:hover::before{transform:scaleX(1)}
+.ncard__hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ncard__hd time{font:500 13.5px/1 "Inter",sans-serif;letter-spacing:.06em;color:var(--silver)}
 .ncat{display:inline-block;font-size:12.5px;padding:4px 12px;border:1px solid var(--line);border-radius:2px;
   color:var(--tech);text-align:center;white-space:nowrap}
-.nrow h3{font-size:17px;font-weight:500;margin:0;transition:color .3s}
-.nrow:hover h3{color:var(--tech)}
-.nrow p{font-size:14px;color:var(--muted);margin:6px 0 0}
-.nrow .ar{color:var(--line);transition:all .4s var(--ease)}
-.nrow:hover .ar{color:var(--tech);transform:translateX(5px)}
+.ncard h3{font-size:18.5px;font-weight:500;line-height:1.55;margin:0 0 10px;transition:color .3s var(--ease)}
+.ncard:hover h3{color:var(--tech)}
+.ncard p{font-size:14.5px;color:var(--muted);margin:0 0 22px;flex:1}
+/* 與 .tlink 同一個樣子，但不借用該 class —— 它是獨立連結用的，這裡整張卡才是連結 */
+.ncard__go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;
+  font-size:14px;font-weight:500;color:var(--tech)}
+.ncard__go svg{transition:transform .35s var(--ease)}
+.ncard:hover .ncard__go svg{transform:translateX(5px)}
+.ncard__go .ul{position:relative}
+.ncard__go .ul::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-out)}
+.ncard:hover .ncard__go .ul::after{transform:scaleX(1);transform-origin:left}
 
 /* =========================================================
    FAQ 展開
@@ -804,7 +821,7 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
    ========================================================= */
 
 /* ---------- 1. 留白節奏 ---------- */
-.sec-head{margin-bottom:64px;max-width:760px}
+.sec-head{margin-bottom:48px;max-width:760px}
 h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
 .sec-desc{font-size:16.5px;line-height:1.9}
 .eyebrow{font-size:12px;letter-spacing:.22em;margin-bottom:16px}
@@ -850,6 +867,21 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
 .btn:hover{box-shadow:0 16px 32px -16px rgba(39,103,148,.8)}
 .btn:active{transform:translateY(1px)}
 .btn--sm{padding:12px 24px}
+
+/* 淺色按鈕在紙色底上會被吃掉。內頁底色是 --ground #EDF2F7，白色填底跟它只差一階，
+   而描邊用的 --line #E4E9ED 比紙色還淺 —— 等於沒有邊。
+   線框鈕給它實體白底＋明顯深於紙色的描邊，hover 直接翻成深藍實心（原本翻成白色，
+   在紙底上等於整顆消失）。篩選鈕、分頁鈕同理。 */
+.btn--ghost{--b:#fff;color:var(--navy);border-color:#B6C4D3}
+.btn--ghost::after{background:var(--navy)}
+.btn--ghost:hover{color:#fff;border-color:var(--navy);box-shadow:0 14px 28px -14px rgba(23,53,71,.55)}
+/* 深底區塊維持透明線框，不要被上面的白底蓋掉 */
+.sec--navy .btn--ghost,.mt-sec--dark .btn--ghost{--b:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.sec--navy .btn--ghost::after,.mt-sec--dark .btn--ghost::after{background:#fff}
+.sec--navy .btn--ghost:hover,.mt-sec--dark .btn--ghost:hover{color:var(--navy);border-color:#fff}
+
+.fbtn{border-color:#C6D2DF;box-shadow:0 1px 2px rgba(10,31,46,.06)}
+.fbtn:hover{border-color:var(--tech);color:var(--tech)}
 
 /* ---------- 5. 卡片微互動：懸浮、光暈、游標高光 ---------- */
 .card::before{height:2px;background:linear-gradient(90deg,var(--tech),var(--cyan))}
@@ -926,7 +958,7 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
    RWD
    ========================================================= */
 @media (max-width:1199px){
-  :root{--sp-sec:80px}
+  :root{--sp-sec:64px}
   .nav__l{padding:10px 10px;font-size:14px}
   .hdr__in{gap:24px}
   .hdr__tel{display:none}
@@ -938,7 +970,7 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
 @media (max-width:991px){
   .nav,.hdr__cta .btn{display:none}
   .burger{display:block}
-  .g-3{grid-template-columns:repeat(2,1fr)}
+  .g-3,.ncards{grid-template-columns:repeat(2,1fr)}
   /* 流程圖示分頁：欄寬不夠就改成可橫向捲動的 tab bar，連接線撤掉 */
   .flow__tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;
     scrollbar-width:none;padding-bottom:4px;margin:0 -20px;padding-inline:20px}
@@ -955,11 +987,11 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   .certbar{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:767px){
-  :root{--sp-sec:60px;--header-h:64px}
+  :root{--sp-sec:48px;--header-h:64px}
   body{font-size:15px}
   .wrap{padding:0 20px}
   h2.sec-title{font-size:24px}
-  .sec-head{margin-bottom:36px}
+  .sec-head{margin-bottom:30px}
   .split,.cap,.g-2,.g-3,.g-4,.stats,.form,.chk,.certbar,.certgrid{grid-template-columns:1fr}
   .split--rev .split__im,.cap:nth-child(even) .cap__im{order:0}
   .cap+.cap{margin-top:64px}
@@ -977,9 +1009,7 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   .lb__nav.pv{left:8px}.lb__nav.nx{right:8px}
   .wallg{grid-template-columns:repeat(2,1fr);gap:10px}
   .wallg .it:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
-  .nrow{grid-template-columns:1fr;gap:8px;padding:22px 4px}
-  .nrow .ar{display:none}
-  .nrow:hover{padding-left:4px}
+  .ncards{grid-template-columns:1fr}
   .fstep{flex-basis:104px}
   .fstep__d{width:54px;height:54px;margin-bottom:10px}
   .fstep__d svg{width:22px;height:22px}
@@ -1011,7 +1041,7 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   .hero{min-height:96vh;padding-bottom:216px}
   .hero__sub{font-size:15.5px;line-height:1.75;margin-bottom:26px}
   .hero__btns .btn{padding:15px 18px;white-space:nowrap}
-  .sec-head{margin-bottom:40px}
+  .sec-head{margin-bottom:32px}
   .card__bd{padding:26px}
   .ic{padding:30px 24px}
 }

@@ -97,6 +97,18 @@ ${o.href ? '</a>' : '</div>'}</div>`).join('')}</div>
 </div>`;
 };
 
+/**
+ * 最新消息卡片牆。原本首頁與消息頁都是橫向長列（.nrow／.mt-nrow），
+ * 一行一則、左側大量留白，看起來像表格而不是內容。
+ * 消息沒有配圖，所以卡片頭用「日期＋分類」當識別，靠留白與 hover 的頂邊撐層次。
+ * items: [[date, cat, title, summary]]；filter=true 時加上消息頁篩選要用的屬性。
+ */
+export const ncards = (items, { filter = false } = {}) =>
+  `<div class="ncards" data-stag>${items.map(([d, c, t, s]) => `<a class="ncard${filter ? ' fitem' : ''}"${filter ? ` data-cat="${c}"` : ''} href="news-detail.html">
+<div class="ncard__hd"><time class="en">${d.replace(/-/g, '.')}</time><span class="ncat">${c}</span></div>
+<h3>${t}</h3><p>${s}</p>
+<span class="ncard__go"><span class="ul">閱讀內容</span>${ic.ar}</span></a>`).join('\n')}</div>`;
+
 // 標誌圖檔由 build/logo.mjs 從「assets/前行 logo.png」裁切產生
 export const logo = (dark) =>
   `<img class="brand__mark" src="assets/img/logo-mark${dark ? '-w' : ''}.png" alt="" width="52" height="35" aria-hidden="true">`;

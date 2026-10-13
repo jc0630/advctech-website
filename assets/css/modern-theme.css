@@ -68,11 +68,11 @@
    ========================================================================== */
   --mt-wrap:1280px;
   --mt-pad:clamp(20px,4.4vw,56px);
-  --mt-sec-y:clamp(76px,9.5vw,148px);
-  --mt-sec-y-sm:clamp(56px,6.5vw,96px);
+  --mt-sec-y:clamp(60px,6.6vw,100px);
+  --mt-sec-y-sm:clamp(46px,4.8vw,72px);
   --mt-gap:clamp(22px,2.4vw,34px);
   --mt-gap-lg:clamp(40px,5.6vw,92px);
-  --mt-head-mb:clamp(40px,4.6vw,72px);
+  --mt-head-mb:clamp(32px,3.4vw,52px);
 
   --mt-r:4px;
   --mt-r-md:10px;
@@ -219,11 +219,12 @@
 
 /* 次要：線框 */
 .mt .btn--ghost,.mt-btn--ghost{
-  background:transparent;color:var(--mt-navy-800);border-color:var(--mt-line);box-shadow:none;
+  background:#fff;color:var(--mt-navy-800);border-color:#C0CCDA;
+  box-shadow:0 1px 2px rgba(10,31,46,.06);
 }
 .mt .btn--ghost::before,.mt-btn--ghost::before{background:rgba(39,103,148,.06)}
 .mt .btn--ghost:hover,.mt-btn--ghost:hover{color:var(--mt-blue-600);border-color:rgba(39,103,148,.4);box-shadow:0 14px 30px -20px rgba(39,103,148,.8)}
-.mt-sec--dark .btn--ghost{color:#fff;border-color:var(--mt-line-dark)}
+.mt-sec--dark .btn--ghost{background:transparent;color:#fff;border-color:var(--mt-line-dark);box-shadow:none}
 .mt-sec--dark .btn--ghost:hover{color:#fff;border-color:rgba(143,196,231,.45)}
 
 /* 反白：深底上使用 */
@@ -476,33 +477,19 @@
 }
 
 /* ==========================================================================
-   15. 消息列表
+   15. 最新消息卡片
+   結構沿用 main.css 的 .ncards／.ncard，這裡只換首頁主題的色票與陰影。
    ========================================================================== */
-.mt-nlist{display:grid;border-top:1px solid var(--mt-line)}
-.mt-nrow{
-  position:relative;display:grid;
-  grid-template-columns:120px 104px minmax(0,1fr) 24px;
-  align-items:center;gap:clamp(16px,2vw,34px);
-  padding:28px 10px;border-bottom:1px solid var(--mt-line);
-  transition:padding var(--mt-t) var(--mt-e-out),background var(--mt-t) var(--mt-e);
-}
-.mt-nrow::before{
-  content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;
-  background:linear-gradient(90deg,var(--mt-blue-600),var(--mt-cyan));
-  transition:width .7s var(--mt-e-out);
-}
-.mt-nrow time{font-size:13.5px;letter-spacing:.04em;color:var(--mt-text-3)}
-.mt-nrow .mt-ncat{
-  justify-self:start;padding:5px 12px;border-radius:var(--mt-r-pill);
-  font-size:12px;color:var(--mt-blue-600);background:rgba(39,103,148,.08);
-}
-.mt-nrow h3{font-size:17px;margin:0 0 6px;transition:color var(--mt-t) var(--mt-e)}
-.mt-nrow p{font-size:14px;line-height:1.75;margin:0;color:var(--mt-text-3)}
-.mt-nrow .ar{color:var(--mt-text-3);transition:transform var(--mt-t) var(--mt-e-out),color var(--mt-t) var(--mt-e)}
-.mt-nrow:hover{padding-left:20px;background:linear-gradient(90deg,rgba(39,103,148,.045),transparent 70%)}
-.mt-nrow:hover::before{width:100%}
-.mt-nrow:hover h3{color:var(--mt-blue-700)}
-.mt-nrow:hover .ar{color:var(--mt-blue-600);transform:translateX(5px)}
+.mt .ncard{border:1px solid var(--mt-line);border-radius:var(--mt-r-md);box-shadow:var(--mt-sh-1)}
+.mt .ncard::before{background:linear-gradient(90deg,var(--mt-blue-600),var(--mt-cyan))}
+.mt .ncard:hover{box-shadow:var(--mt-sh-2);border-color:rgba(39,103,148,.24)}
+.mt .ncard__hd time{color:var(--mt-text-3)}
+.mt .ncat{border:0;border-radius:var(--mt-r-pill);padding:5px 12px;font-size:12px;
+  color:var(--mt-blue-600);background:rgba(39,103,148,.08)}
+.mt .ncard h3{color:var(--mt-navy-900)}
+.mt .ncard:hover h3{color:var(--mt-blue-700)}
+.mt .ncard p{color:var(--mt-text-3)}
+.mt .ncard__go{color:var(--mt-blue-600)}
 
 /* ==========================================================================
    16. CTA
@@ -601,8 +588,7 @@
   .mt-split,.mt-split--wide{grid-template-columns:1fr;gap:44px}
   .mt-sticky{position:static}
   .mt-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mt-nrow{grid-template-columns:104px minmax(0,1fr) 20px}
-  .mt-nrow .mt-ncat{grid-column:1;justify-self:start}
+  .mt .ncards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mt-cta__panel{gap:36px}
 }
 @media (max-width:767px){
@@ -619,9 +605,7 @@
   .mt .fstep{flex-basis:104px}
   .mt .fstep__d{width:54px;height:54px}
   .mt-certs{grid-template-columns:1fr}
-  .mt-nrow{grid-template-columns:1fr;gap:10px;padding:22px 6px}
-  .mt-nrow .ar{display:none}
-  .mt-nrow:hover{padding-left:12px}
+  .mt .ncards{grid-template-columns:1fr}
   .mt-figure::after{display:none}
   .mt-cta__panel{align-items:flex-start;gap:28px}
   .mt .cta__dec{display:none}

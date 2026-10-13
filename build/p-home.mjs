@@ -1,6 +1,6 @@
 // 首頁：套用 assets/css/modern-theme.css 的現代化版面（.mt 命名空間）
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, ic, src, S, flow, deck } from './layout.mjs';
+import { head, header, footer, cta, ic, src, S, flow, deck, ncards } from './layout.mjs';
 
 const slides = [
   ['hero-1', 'PRECISION MOLDING'], ['hero-2', 'PRODUCTION LINE'], ['hero-3', 'FLUOROPOLYMER'],
@@ -151,11 +151,7 @@ const news = `<section class="mt-sec mt-sec--paper" id="news">
 ${mhead({ eyebrow: 'News', title: '最新消息', mod: ' mt-head--flush' })}
 <a class="btn btn--ghost btn--sm" href="news.html">查看全部${ic.ar}</a>
 </div>
-<div class="mt-nlist" data-stag>
-${NEWS.slice(0, 3).map(([d, c, t, s]) => `<a class="mt-nrow" href="news-detail.html">
-<time class="en">${d.replace(/-/g, '.')}</time><span class="mt-ncat">${c}</span>
-<div><h3>${t}</h3><p>${s}</p></div>${ic.ar}</a>`).join('\n')}
-</div>
+${ncards(NEWS.slice(0, 3))}
 </div>
 </section>`;
 
