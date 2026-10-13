@@ -516,40 +516,24 @@
 /* ==========================================================================
    16. CTA
    ========================================================================== */
-/* 改為淺色浮起式面板：與深色 Footer 拉開層次，避免兩段深色相撞 */
+/* 與內頁 CTA 同一套：白底卡片，但以左側 6px 品牌藍邊條、放大的標題、
+   加深的陰影做出區別，讓它不只是「又一張卡」。區塊本身不畫底，
+   和其他淺色區塊一樣坐在那張紙上。 */
 .mt .cta{
-  position:relative;overflow:hidden;color:var(--mt-text);
+  position:relative;color:var(--mt-text);
   padding-block:clamp(54px,6vw,92px);
-  background:
-    radial-gradient(900px 440px at 12% -10%,rgba(39,103,148,.09),transparent 70%),
-    radial-gradient(780px 440px at 94% 106%,rgba(111,210,232,.1),transparent 72%),
-    linear-gradient(180deg,var(--mt-white) 0%,var(--mt-mist) 100%);
-}
-.mt .cta::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--mt-hair);z-index:2}
-/* 淡點陣織理 */
-.mt .cta::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(39,103,148,.16) 1px,transparent 1.4px);
-  background-size:28px 28px;
-  mask-image:radial-gradient(120% 96% at 50% 50%,transparent 38%,#000 100%);
-  -webkit-mask-image:radial-gradient(120% 96% at 50% 50%,transparent 38%,#000 100%);
 }
 .mt .cta .wrap,.mt .cta .mt-wrap{position:relative;z-index:2}
 
 .mt-cta__panel{
-  position:relative;overflow:hidden;isolation:isolate;
+  position:relative;isolation:isolate;
   display:flex;align-items:center;justify-content:space-between;
   gap:var(--mt-gap-lg);flex-wrap:wrap;
-  padding:clamp(32px,3.8vw,54px) clamp(24px,3.2vw,56px);
-  border-radius:var(--mt-r-lg);
-  border:1px solid rgba(39,103,148,.14);
-  background:linear-gradient(126deg,#FFFFFF 0%,#F1F6FB 44%,#DEEAF6 100%);
+  padding:clamp(40px,4vw,56px) clamp(32px,3.4vw,58px);
+  border-radius:var(--mt-r-md);
+  border:1px solid var(--mt-line);border-left:6px solid var(--mt-blue-600);
+  background:#fff;
   box-shadow:var(--mt-sh-2);
-}
-/* 面板頂端科技色帶 */
-.mt-cta__panel::before{
-  content:"";position:absolute;inset:0 0 auto;height:2px;z-index:2;
-  background:linear-gradient(90deg,var(--mt-blue-700),var(--mt-blue-400) 46%,var(--mt-cyan));
 }
 .mt-cta__panel>div{position:relative;z-index:1}
 .mt .cta h2{font-size:clamp(24px,2.6vw,36px);color:var(--mt-navy-900);margin:0 0 12px}
@@ -561,15 +545,14 @@
 }
 .mt-cta__tel svg{color:var(--mt-blue-500)}
 .mt-cta__tel:hover{color:var(--mt-blue-600)}
-/* 淺底面板上的主按鈕改回實心藍 */
+/* 白底面板上的主按鈕：與內頁 CTA 同樣用深藍實心，不做漸層與外光暈 */
 .mt-cta__panel .btn--light{
-  background:linear-gradient(126deg,var(--mt-blue-700),var(--mt-blue-500));
-  color:#fff;border-color:transparent;box-shadow:var(--mt-glow);
+  background:var(--mt-navy-900);color:#fff;border-color:var(--mt-navy-900);box-shadow:none;
 }
-.mt-cta__panel .btn--light::before{background:linear-gradient(126deg,var(--mt-navy-900),var(--mt-blue-700))}
-.mt-cta__panel .btn--light::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent)}
-.mt-cta__panel .btn--light:hover{color:#fff}
-/* 旋轉的科技環 */
+.mt-cta__panel .btn--light::before{background:var(--mt-blue-700)}
+.mt-cta__panel .btn--light:hover{color:#fff;border-color:var(--mt-blue-700)}
+/* 旋轉的科技環：已由 main.css 的 .cta__dec{display:none} 關閉，
+   白底面板旁邊不需要額外裝飾。以下保留定義供日後參考。 */
 .mt .cta__dec{
   position:absolute;right:-12%;top:50%;width:380px;height:380px;z-index:0;
   border:1px solid rgba(39,103,148,.16);border-radius:50%;

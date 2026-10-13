@@ -608,21 +608,22 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 /* =========================================================
    詢價 CTA
    ========================================================= */
-/* 版面語彙與全站卡片一致：白底、1px 細框、小圓角、淺陰影。
-   不另外做深色滿版或高彩漸層，才不會像換了一個網站。 */
+/* 沿用全站卡片語彙（白底、1px 細框、小圓角），但刻意做出三處區別，
+   讓它一眼就不是「又一張卡」：左側 6px 品牌藍實心邊條、放大的標題、
+   以及升一級的陰影。不加漸層填色與頂端色帶 —— 那會變成另一個網站。 */
 .cta{position:relative;padding:var(--sp-sec) 0;color:var(--text)}
-/* 深色版才需要的裝飾層（HTML 仍保留節點），淺底版不顯示；
-   首頁 .mt 主題自己有用到 .cta__dec，不能一併關掉 */
-body:not(.mt) .cta__grid,body:not(.mt) .cta__dec{display:none}
+/* 深色版才需要的裝飾層（HTML 仍保留節點），淺底版不顯示 */
+.cta__grid,.cta__dec{display:none}
 .cta .wrap{
   position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:48px;
   flex-wrap:wrap;
   /* .wrap 原是滿版容器，當成卡片用時要自己留外側留白，否則窄螢幕會貼邊 */
   width:calc(100% - 48px);margin-inline:auto;max-width:calc(var(--wrap) - 48px);
-  padding:clamp(36px,3.6vw,52px) clamp(28px,3.2vw,56px);
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:clamp(40px,4vw,56px) clamp(32px,3.4vw,58px);
+  background:#fff;border:1px solid var(--line);border-left:6px solid var(--tech);
+  border-radius:var(--radius);box-shadow:var(--shadow-md);
 }
-.cta h2{font-size:26px;color:var(--navy);margin:0 0 10px}
+.cta h2{font-size:clamp(25px,2.6vw,34px);color:var(--navy);margin:0 0 10px}
 .cta p{color:var(--muted);margin:0;font-size:15.5px;max-width:52ch}
 .cta__act{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .cta__tel{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:20px;font-family:"Inter",sans-serif;
@@ -630,8 +631,8 @@ body:not(.mt) .cta__grid,body:not(.mt) .cta__dec{display:none}
 .cta__tel svg{color:var(--tech)}
 .cta__tel:hover{color:var(--tech)}
 /* 按鈕沿用全站主要按鈕的深藍實心＋藍色掃過，不另做樣式 */
-body:not(.mt) .cta .btn--light{--b:var(--navy);background:var(--b);color:#fff;border-color:var(--b)}
-body:not(.mt) .cta .btn--light:hover{color:#fff;border-color:var(--tech)}
+.cta .btn--light{--b:var(--navy);background:var(--b);color:#fff;border-color:var(--b)}
+.cta .btn--light:hover{color:#fff;border-color:var(--tech)}
 
 /* =========================================================
    表單
@@ -828,11 +829,10 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   box-shadow:0 0 0 4px rgba(79,155,212,.14)}
 .fld input::placeholder,.fld textarea::placeholder{color:#9AA7B2}
 
-/* ---------- 10. CTA 卡片的細節與 Footer 銜接 ----------
-   CTA 卡片本體定義在「詢價 CTA」段，這裡只補上與其他卡片一致的互動，
-   以及 Footer 上緣的過渡。 */
-.cta .wrap{transition:box-shadow .5s var(--ease),border-color .4s var(--ease)}
-.cta .wrap:hover{box-shadow:var(--shadow-md);border-color:#C9D3DF}
+/* ---------- 10. Footer 收尾 ----------
+   CTA 卡片本體定義在「詢價 CTA」段。這裡不給它 hover ——
+   它是一段訊息，不是可點的卡；真正要點的是裡面的按鈕與電話。
+   原本的 hover 會連左側藍邊條一起改色，更不該留。 */
 
 /* Footer 與深色區塊是同一套語彙：平塗深色、上緣硬切，
    加一條髮絲線宣告分段。不再用由透明轉深的漸層去銜接。首頁也共用。 */
