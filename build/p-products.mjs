@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, src } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, flow } from './layout.mjs';
 
 /* ---------- 三大分類資料 ---------- */
 export const CAPS = [
@@ -251,11 +251,11 @@ ${head2({ eyebrow: 'Other Categories', title: '其他分類', center: true })}
 
 /* ---------- 產品詳細頁 ---------- */
 const makeFlow = [
-  ['圖面評估', '確認成型可行性與模具方案'],
-  ['模具規劃', '澆口、冷卻與頂出配置檢討'],
-  ['試模驗證', '量測尺寸並收斂成型參數'],
-  ['量產製造', '參數固定後穩定生產'],
-  ['檢驗出貨', '依規範檢驗並附紀錄交付'],
+  { ico: 'draw', t: '圖面評估', d: '確認成型可行性與模具方案；檢討肉厚、拔模角與公差設定，提出可能影響成型穩定度的項目。' },
+  { ico: 'mold', t: '模具規劃', d: '依零件外形與材料流動性決定澆口位置，規劃冷卻水路與頂出方式。' },
+  { ico: 'scope', t: '試模驗證', d: '試模後量測關鍵尺寸，調整溫度、壓力與保壓時間，直到結果穩定收斂。' },
+  { ico: 'gear', t: '量產製造', d: '參數固定後排入量產，製程中依規範巡檢，確保批次之間的尺寸與外觀一致。' },
+  { ico: 'box', t: '檢驗出貨', d: '完成檢驗後依客戶指定方式包裝與標示，隨貨附上檢驗紀錄交付。' },
 ];
 
 function detail(p) {
@@ -295,8 +295,7 @@ ${head2({ eyebrow: 'Applications', title: '常見應用', center: true })}
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Process', title: '製作流程', desc: '自圖面評估到出貨的一貫化流程，各階段時程依專案複雜度調整。', center: true })}
-<div class="flow flow--5">${makeFlow.map(([t, d], i) => `<div class="fstep">
-<div class="fstep__d en">${i + 1}</div><div><h4>${t}</h4><p>${d}</p></div></div>`).join('')}</div>
+${flow(makeFlow)}
 <div style="text-align:center;margin-top:52px"><a class="btn btn--ghost" href="services-material.html">了解合作方式${ic.ar}</a></div>
 </div></section>
 

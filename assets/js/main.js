@@ -162,6 +162,77 @@
     });
   }
 
+  /* ---------- 7.5 流程圖示分頁 ----------
+     面板全疊在同一個 grid 格內，所以切換只需要換 class；hidden 屬性是
+     給未載入 JS 的狀態用的，接管後要移除，否則 CSS 的淡入會被瀏覽器預設蓋掉。 */
+  function flowTabs() {
+    $$('[data-flow]').forEach(function (f) {
+      var tabs = $$('.fstep', f), ps = $$('.flow__p', f);
+      if (tabs.length < 2) return;
+      ps.forEach(function (p) { p.removeAttribute('hidden'); });
+      var cur = 0, timer;
+      function go(n) {
+        n = (n + tabs.length) % tabs.length;
+        if (n === cur) return;
+        tabs[cur].setAttribute('aria-selected', 'false');
+        tabs[cur].tabIndex = -1;
+        ps[cur].classList.remove('is-on');
+        cur = n;
+        tabs[cur].setAttribute('aria-selected', 'true');
+        tabs[cur].tabIndex = 0;
+        ps[cur].classList.add('is-on');
+      }
+      tabs.forEach(function (b, n) {
+        b.addEventListener('click', function () { stop(); go(n); });
+        b.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault(); stop(); go(cur + d); tabs[cur].focus();
+        });
+      });
+      function stop() { clearInterval(timer); timer = 0; }
+      function play() { if (!reduce && !timer) timer = setInterval(function () { go(cur + 1); }, 5200); }
+      f.addEventListener('mouseenter', stop);
+      f.addEventListener('mouseleave', play);
+      f.addEventListener('focusin', stop);
+      // 只在捲到畫面內才自動輪播，看不到的區塊不要空轉
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.isIntersecting ? play() : stop(); });
+        }, { threshold: 0.25 }).observe(f);
+      } else { play(); }
+    });
+  }
+
+  /* ---------- 7.6 堆疊切換卡片 ---------- */
+  function decks() {
+    $$('[data-deck]').forEach(function (d) {
+      var ss = $$('.deck__s', d), bs = $$('.deck__i', d);
+      if (bs.length < 2) return;
+      ss.forEach(function (s) { s.removeAttribute('hidden'); });
+      var cur = 0;
+      function go(n) {
+        if (n === cur) return;
+        ss[cur].classList.remove('is-on');
+        bs[cur].setAttribute('aria-selected', 'false');
+        bs[cur].tabIndex = -1;
+        cur = n;
+        ss[cur].classList.add('is-on');
+        bs[cur].setAttribute('aria-selected', 'true');
+        bs[cur].tabIndex = 0;
+      }
+      bs.forEach(function (b, n) {
+        b.addEventListener('click', function () { go(n); });
+        b.addEventListener('keydown', function (e) {
+          var k = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+          if (!k) return;
+          e.preventDefault();
+          go((cur + k + bs.length) % bs.length); bs[cur].focus();
+        });
+      });
+    });
+  }
+
   /* ---------- 8. 篩選 ---------- */
   function filters() {
     $$('[data-filter-group]').forEach(function (g) {
@@ -311,5 +382,5 @@
   }
 
   loader(); header(); mobileNav(); enhance(); reveal(); hero(); faq();
-  filters(); lightbox(); form(); magnetic(); tilt(); anchors(); parallax();
+  flowTabs(); decks(); filters(); lightbox(); form(); magnetic(); tilt(); anchors(); parallax();
 })();

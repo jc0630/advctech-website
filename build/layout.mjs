@@ -44,6 +44,59 @@ export const ic = {
   lock: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>',
 };
 
+/* 流程圖示：取代原本的 01–05 數字。線條規格與上面的 ic 一致（24 格、stroke 1.4），
+   四個頁面的流程各自挑用不同組合，順序感改由 STEP 標籤承擔。 */
+const fi = {
+  chat: '<path d="M21 11.5a8.4 8.4 0 01-9 8.4 9.3 9.3 0 01-3.2-.6L3 21l1.8-5A8.1 8.1 0 013 11.5 8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/>',
+  draw: '<rect x="3" y="3.5" width="18" height="17" rx="1.6"/><path d="M3 8.6h18M8.4 8.6v11.9M11.6 12.2h6M11.6 16h3.6"/>',
+  tag: '<path d="M20.6 12.3l-8.2 8.2a2 2 0 01-2.9 0l-6-6a2 2 0 010-2.9l8.2-8.2a2 2 0 011.4-.6h5.1A2.4 2.4 0 0120.6 5v5.1a2 2 0 01-.6 1.4z"/><circle cx="16.2" cy="7.8" r="1.25"/>',
+  mold: '<rect x="2.8" y="4" width="18.4" height="6.6" rx="1.3"/><rect x="2.8" y="13.4" width="18.4" height="6.6" rx="1.3"/><path d="M9.2 10.6V9a2.8 2.8 0 015.6 0v1.6M9.2 13.4V15a2.8 2.8 0 005.6 0v-1.6"/>',
+  gear: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v2.5M12 18.5V21M21 12h-2.5M5.5 12H3M18.36 5.64l-1.77 1.77M7.41 16.59l-1.77 1.77M18.36 18.36l-1.77-1.77M7.41 7.41L5.64 5.64"/>',
+  scope: '<circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.2 15.2L21 21"/><path d="M7.9 10.7l1.9 1.9 3.5-3.6"/>',
+  box: '<path d="M21 8.2v7.6a1.6 1.6 0 01-.85 1.42l-7.4 4a1.6 1.6 0 01-1.5 0l-7.4-4A1.6 1.6 0 013 15.8V8.2a1.6 1.6 0 01.85-1.42l7.4-4a1.6 1.6 0 011.5 0l7.4 4A1.6 1.6 0 0121 8.2z"/><path d="M3.35 7.3L12 12l8.65-4.7M12 21.3V12"/>',
+  clip: '<path d="M9.2 4.6H6.9A1.8 1.8 0 005.1 6.4v13.3a1.8 1.8 0 001.8 1.8h10.2a1.8 1.8 0 001.8-1.8V6.4a1.8 1.8 0 00-1.8-1.8h-2.3"/><rect x="9.2" y="2.7" width="5.6" height="3.7" rx="1.1"/><path d="M9 13.3l2.2 2.2 4.1-4.2"/>',
+};
+export const fico = (k) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${fi[k]}</svg>`;
+
+const two = (n) => (n < 10 ? '0' : '') + n;
+
+/**
+ * 流程圖（圖示分頁）。上排是圖示分頁，點選後下方說明面板滑入。
+ * 面板全部疊在同一個 grid 格內，容器高度取最高的一張，切換時版面不會跳動。
+ * steps: [{ ico, t, d, meta? }]
+ */
+export const flow = (steps) => `<div class="flow" data-flow style="--n:${steps.length}">
+<div class="flow__tabs" role="tablist">${steps.map((s, i) => `<button class="fstep" type="button" role="tab" id="ft-${s.ico}-${i}" aria-selected="${i === 0}" aria-controls="fp-${s.ico}-${i}" tabindex="${i === 0 ? 0 : -1}">
+<span class="fstep__d">${fico(s.ico)}</span><span class="fstep__n en">STEP ${two(i + 1)}</span>
+<span class="fstep__t">${s.t}</span></button>`).join('')}</div>
+<div class="flow__panels">${steps.map((s, i) => `<div class="flow__p${i === 0 ? ' is-on' : ''}" role="tabpanel" id="fp-${s.ico}-${i}" aria-labelledby="ft-${s.ico}-${i}"${i === 0 ? '' : ' hidden'}>
+<span class="flow__wm" aria-hidden="true">${fico(s.ico)}</span>
+<span class="flow__pn en">STEP ${two(i + 1)}</span><h4>${s.t}</h4><p>${s.d}</p>${s.meta ? `<div class="flow__meta"><span>${s.meta}</span></div>` : ''}</div>`).join('')}</div>
+</div>`;
+
+/**
+ * 堆疊切換卡片。左側一張大卡，右側清單點選即可切換。
+ * 卡片沿用全站既有的 .card（首頁走 .mt-card__* 變體），這裡只負責堆疊與切換。
+ * items: [{ img, t, d, href?, tag?, en? }]；mt=true 時輸出首頁主題的卡片內部結構。
+ */
+export const deck = (items, { mt = false, link = '查看內容' } = {}) => {
+  const im = mt ? 'mt-card__im' : 'card__im';
+  const bd = mt ? 'mt-card__bd' : 'card__bd';
+  const en = mt ? 'mt-card__en' : 'card__en en';
+  return `<div class="deck" data-deck>
+<div class="deck__stage">${items.map((o, i) => `<div class="deck__s${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' hidden'}>
+${o.href ? `<a class="card" href="${o.href}">` : '<div class="card">'}
+<div class="${im}">${o.tag ? `<span class="mt-card__tag">${o.tag}</span>` : ''}<div class="ph" style="background-image:url(${src(o.img)})"></div></div>
+<div class="${bd}"><span class="${en}">${o.en || `${two(i + 1)} / ${two(items.length)}`}</span><h3>${o.t}</h3><p>${o.d}</p>
+${o.href ? `<span class="${mt ? 'mt-link' : 'tlink'}"><span class="ul">${link}</span>${ic.ar}</span>` : ''}</div>
+${o.href ? '</a>' : '</div>'}</div>`).join('')}</div>
+<div class="deck__nav" role="tablist">${items.map((o, i) => `<button class="deck__i" type="button" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
+<span class="deck__th"><span class="ph" style="background-image:url(${src(o.img)})"></span></span>
+<span class="deck__tx"><span class="deck__n en">${two(i + 1)}</span><b>${o.t}</b><span class="deck__d">${o.d}</span></span></button>`).join('')}</div>
+</div>`;
+};
+
 // 標誌圖檔由 build/logo.mjs 從「assets/前行 logo.png」裁切產生
 export const logo = (dark) =>
   `<img class="brand__mark" src="assets/img/logo-mark${dark ? '-w' : ''}.png" alt="" width="52" height="35" aria-hidden="true">`;

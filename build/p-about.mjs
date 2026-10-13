@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, src, S } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, src, S, flow, deck } from './layout.mjs';
 
 /* ============ 關於前行科技 ============ */
 const values = [
@@ -60,16 +60,16 @@ writeFileSync('about.html', head({ title: '關於前行科技', desc: '前行科
 
 /* ============ 品質管理 ============ */
 const qcFlow = [
-  ['IQC 進料檢驗', '材料批號、外觀與規格文件查核，確認與指定材料一致。'],
-  ['IPQC 製程檢驗', '首件確認與巡檢，監控成型參數與關鍵尺寸變化。'],
-  ['FQC 最終檢驗', '成品尺寸、外觀與功能查核，異常品隔離處理。'],
-  ['OQC 出貨檢驗', '依出貨規範抽檢並附檢驗紀錄，確認包裝與標示。'],
+  { ico: 'clip', t: 'IQC 進料檢驗', d: '材料批號、外觀與規格文件查核，確認與指定材料一致；每批進料留存檢驗紀錄，批號可回溯至對應的成型批次。' },
+  { ico: 'gear', t: 'IPQC 製程檢驗', d: '首件確認與巡檢，監控成型參數與關鍵尺寸變化；參數異動與巡檢結果逐筆記錄，發現偏移即停機檢討。' },
+  { ico: 'scope', t: 'FQC 最終檢驗', d: '成品尺寸、外觀與功能查核；檢驗項目依圖面標註的關鍵尺寸設定，異常品另區存放避免混料。' },
+  { ico: 'box', t: 'OQC 出貨檢驗', d: '依出貨規範抽檢並確認包裝與標示；出貨前再次核對品名、數量與批號，隨貨附上檢驗紀錄。' },
 ];
 
 const devices = [
-  ['投影量測儀', '量測外形輪廓與關鍵尺寸，適合薄件與複雜外形。', 'shot-4'],
-  ['高度規與卡規', '日常尺寸查核與製程巡檢使用。', 'shot-1'],
-  ['硬度與重量檢測', '確認材料狀態與成型充填是否一致。', 'shot-2'],
+  { t: '投影量測儀', img: 'shot-4', d: '量測外形輪廓與關鍵尺寸，適合薄件與複雜外形。' },
+  { t: '高度規與卡規', img: 'shot-1', d: '日常尺寸查核與製程巡檢使用。' },
+  { t: '硬度與重量檢測', img: 'shot-2', d: '確認材料狀態與成型充填是否一致。' },
 ];
 
 const certs = [['cert-1', 'ISO 9001 品質管理系統'], ['cert-2', 'ISO 14001 環境管理系統'], ['cert-3', '製程稽核紀錄'], ['cert-4', '材料檢驗報告']];
@@ -87,15 +87,12 @@ ${head2({ eyebrow: 'Policy', title: '品質政策與認證', desc: '以可重現
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'QC Process', title: '品管流程', desc: '四階段檢驗，每階段的檢驗重點與紀錄方式皆已標準化。', center: true })}
-<div class="flow flow--4">${qcFlow.map(([t, d], i) => `<div class="fstep">
-<div class="fstep__d en">${i + 1}</div><div><h4>${t}</h4><p>${d}</p></div></div>`).join('')}</div>
+${flow(qcFlow)}
 </div></section>
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Equipment', title: '檢測設備', center: true })}
-<div class="grid g-3" data-stag>${devices.map(([t, d, f]) => `<div class="card">
-<div class="card__im"><div class="ph" style="background-image:url(${src(f)})"></div></div>
-<div class="card__bd"><h3>${t}</h3><p>${d}</p></div></div>`).join('')}</div>
+${deck(devices)}
 </div></section>`;
 
 writeFileSync('quality.html', head({ title: '品質管理', desc: '前行科技品質管理：IQC、IPQC、FQC、OQC 四階段檢驗流程，搭配檢測設備與完整批次紀錄，確保射出成型品質一致。' })

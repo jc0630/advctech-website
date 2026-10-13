@@ -1,6 +1,6 @@
 // 首頁：套用 assets/css/modern-theme.css 的現代化版面（.mt 命名空間）
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, ic, src, S } from './layout.mjs';
+import { head, header, footer, cta, ic, src, S, flow, deck } from './layout.mjs';
 
 const slides = [
   ['hero-1', 'PRECISION MOLDING'], ['hero-2', 'PRODUCTION LINE'], ['hero-3', 'FLUOROPOLYMER'],
@@ -93,16 +93,16 @@ ${prods.map(([t, en, img, d, h], i) => `<a class="card" href="${h}">
 </section>`;
 
 const steps = [
-  ['需求諮詢', '確認用途、材料與數量'], ['圖面評估', '可成型性與模具方案'],
-  ['模具與試模', '開模、試模與修正'], ['量產製造', '製程參數固定後生產'], ['品檢出貨', '檢驗合格後包裝交付'],
+  { ico: 'chat', t: '需求諮詢', d: '確認零件用途、使用環境、指定材料與數量，並初步討論交期與合作方式。' },
+  { ico: 'draw', t: '圖面評估', d: '依圖面檢討成型可行性，確認分模、澆口與頂出配置，必要時回饋設計調整建議。' },
+  { ico: 'mold', t: '模具與試模', d: '模具製作完成後進行試模，量測實際尺寸並修正模具與成型參數。' },
+  { ico: 'gear', t: '量產製造', d: '成型參數固定後排入量產，製程中依規範巡檢並記錄關鍵尺寸。' },
+  { ico: 'scope', t: '品檢出貨', d: '依檢驗規範查核尺寸與外觀，合格後依客戶指定方式包裝、標示並出貨。' },
 ];
 const service = `<section class="mt-sec" id="service">
 <div class="mt-wrap">
 ${mhead({ eyebrow: 'Services', title: '材料代工服務', desc: '客戶提供圖面與材料需求，前行負責成型製造與品質管理；合作方式可依專案調整為來料加工、OEM 或 ODM。', mod: ' mt-head--center' })}
-<div class="flow flow--5">
-${steps.map(([t, d], i) => `<div class="fstep"><div class="fstep__d en">${i + 1}</div>
-<div><h4>${t}</h4><p>${d}</p></div></div>`).join('')}
-</div>
+${flow(steps)}
 <div class="rv" style="text-align:center;margin-top:clamp(44px,5vw,64px)"><a class="btn btn--ghost" href="services-material.html">了解合作方式${ic.ar}</a></div>
 </div>
 </section>`;
@@ -121,9 +121,12 @@ const quality = `<section class="mt-sec mt-sec--dark" id="quality">
 </section>`;
 
 const cases = [
-  ['半導體設備廠', '大型載具結構件', 'shot-2', '大型機台'],
-  ['化工製程設備商', 'PFA 管件與內襯零件', 'shot-3', '鐵弗龍'],
-  ['精密儀器製造商', 'PEEK 耐磨傳動件', 'shot-1', '特殊材料'],
+  { en: '半導體設備廠', t: '大型載具結構件', img: 'shot-2', tag: '大型機台', href: 'cases.html',
+    d: '依客戶圖面進行模具評估與試模，確認尺寸與外觀條件後轉入量產。' },
+  { en: '化工製程設備商', t: 'PFA 管件與內襯零件', img: 'shot-3', tag: '鐵弗龍', href: 'cases.html',
+    d: '可熔融氟樹脂成型，耐化性與尺寸條件依客戶使用環境確認後量產。' },
+  { en: '精密儀器製造商', t: 'PEEK 耐磨傳動件', img: 'shot-1', tag: '特殊材料', href: 'cases.html',
+    d: '高溫工程塑膠成型，關鍵尺寸逐批量測並附檢驗紀錄交付。' },
 ];
 const caseSec = `<section class="mt-sec" id="cases">
 <div class="mt-wrap">
@@ -131,12 +134,7 @@ const caseSec = `<section class="mt-sec" id="cases">
 ${mhead({ eyebrow: 'Case Studies', title: '實績案例', desc: '案例依客戶保密需求匿名呈現。', mod: ' mt-head--flush' })}
 <a class="btn btn--ghost btn--sm" href="cases.html">查看全部${ic.ar}</a>
 </div>
-<div class="mt-grid mt-g3" data-stag>
-${cases.map(([ind, t, img, tag]) => `<a class="card" href="cases.html">
-<div class="mt-card__im"><span class="mt-card__tag">${tag}</span><div class="ph" style="background-image:url(${src(img)})"></div></div>
-<div class="mt-card__bd"><span class="mt-card__en">${ind}</span><h3>${t}</h3>
-<p>依客戶圖面進行模具評估與試模，確認尺寸與外觀條件後轉入量產。</p></div></a>`).join('\n')}
-</div>
+${deck(cases, { mt: true, link: '查看案例' })}
 </div>
 </section>`;
 

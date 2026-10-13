@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, flow } from './layout.mjs';
 
 const modes = [
   ['來料加工', 'Toll Processing', '客戶提供材料與圖面', '前行負責成型、檢驗與包裝', ['材料由客戶指定並供應', '製程參數由前行確認', '依圖面進行尺寸檢驗']],
@@ -16,12 +16,12 @@ const items = [
   ['包裝出貨', '依客戶指定包裝方式與標示出貨。'],
 ];
 
-const flow = [
-  ['需求諮詢', '確認用途、材料、數量與交期', '1–2 天'],
-  ['圖面評估', '檢討成型可行性與模具方案', '2–5 天'],
-  ['報價確認', '提供模具與單件報價', '2–3 天'],
-  ['開模試模', '模具製作與試模修正', '依模具複雜度'],
-  ['量產出貨', '參數固定後量產、檢驗、出貨', '依訂單數量'],
+const coop = [
+  { ico: 'chat', t: '需求諮詢', meta: '參考時程 1–2 天', d: '了解零件用途、使用環境與指定材料，確認數量與交期，並初步討論合作方式。' },
+  { ico: 'draw', t: '圖面評估', meta: '參考時程 2–5 天', d: '依圖面檢討成型可行性與模具方案，確認分模、澆口與頂出配置，必要時回饋設計調整建議。' },
+  { ico: 'tag', t: '報價確認', meta: '參考時程 2–3 天', d: '模具費用與單件價格分開列示，數量級距與交期一併確認。' },
+  { ico: 'mold', t: '開模試模', meta: '依模具複雜度', d: '模具製作完成後試模，量測實際尺寸並修正模具與成型參數，直到符合圖面要求。' },
+  { ico: 'box', t: '量產出貨', meta: '依訂單數量', d: '參數固定後依排程量產，製程巡檢與出貨檢驗完成後，依客戶指定方式包裝交付。' },
 ];
 
 const adv = [
@@ -73,8 +73,7 @@ ${head2({ eyebrow: 'Scope', title: '服務項目', desc: '以下為目前實際�
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Process', title: '合作流程', desc: '天數為一般情況的參考值，實際時程依專案複雜度調整。', center: true })}
-<div class="flow flow--5">${flow.map(([t, d, day], i) => `<div class="fstep">
-<div class="fstep__d en">${i + 1}</div><div><h4>${t}</h4><p>${d}</p><span class="day">${day}</span></div></div>`).join('')}</div>
+${flow(coop)}
 </div></section>
 
 <section class="sec"><div class="wrap split split--rev">
