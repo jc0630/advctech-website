@@ -506,6 +506,14 @@
 .mt .ncard p{color:var(--mt-text-3)}
 .mt .ncard__go{color:var(--mt-blue-600)}
 
+/* 實績案例的疊圖卡：文字疊在深色照片上，一律走白字。
+   .mt h1~h4 的深藍標題色與 .ccard h3 同權重、又比 main.css 晚載入，
+   不在這裡擋下來的話標題會變成深藍壓深藍。 */
+.mt .ccard h3,.mt .ccard__go{color:#fff}
+.mt .ccard p{color:#CBDCE8}
+.mt .ccard__en{color:var(--mt-blue-300)}
+.mt .ccard__tag{color:#fff}
+
 /* ==========================================================================
    16. CTA
    ========================================================================== */

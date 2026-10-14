@@ -9,7 +9,7 @@ const CASES = [
   ['special', '特殊材料', '精密儀器製造商', 'PEEK 耐磨傳動件', 'shot-1', '高速運轉下的耐磨耗與尺寸穩定需求。'],
   ['large', '大型機台', '物流設備商', '週轉箱與托盤類大件', 'shot-5', '需兼顧強度與重量，批量需求穩定。'],
   ['teflon', '鐵弗龍', '分析儀器廠', 'FEP 流體接頭', 'shot-4', '需耐藥品並維持內壁潔淨度。'],
-  ['special', '特殊材料', '電子零組件廠', 'PPS 高溫絕緣件', 'shot-2', '須承受迴焊高溫且尺寸不得變形。'],
+  ['special', '特殊材料', '電子零組件廠', 'PPS 高溫絕緣件', 'shot-6', '須承受迴焊高溫且尺寸不得變形。'],
 ];
 const FT = [['all', '全部案例'], ['large', '大型機台'], ['teflon', '鐵弗龍'], ['special', '特殊材料']];
 
@@ -116,7 +116,7 @@ const contactBody = `
 <section class="sec" id="inquiry"><div class="wrap cx">
 <div class="rv-l">${head2({ eyebrow: 'Contact', title: '聯絡資訊' })}
 <ul class="cinfo">${cinfo.map(([i, k, v]) => `<li><span class="ico">${i}</span><div><b>${k}</b><p>${v}</p></div></li>`).join('')}</ul>
-<div class="map"><div class="ph" style="background-image:url(assets/img/contact.svg)"></div>
+<div class="map"><div class="ph" style="background-image:url(${src('contact')})"></div>
 <div class="figcap">Google 地圖嵌入位置｜上線時替換為實際地址的 iframe</div></div>
 <p class="sec-desc" style="margin-top:20px;font-size:14.5px">交通方式：國道下交流道後約 10 分鐘車程，廠區備有訪客停車位。來訪前請先來電確認，以便安排接待人員。</p></div>
 

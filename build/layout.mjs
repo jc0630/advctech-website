@@ -87,18 +87,31 @@ export const flow = (steps) => `<div class="flow" data-flow style="--n:${steps.l
  * 堆疊切換卡片。左側一張大卡，右側清單點選即可切換。
  * 卡片沿用全站既有的 .card（首頁走 .mt-card__* 變體），這裡只負責堆疊與切換。
  * items: [{ img, t, d, href?, tag?, en? }]；mt=true 時輸出首頁主題的卡片內部結構。
+ *
+ * overlay=true 改用實績案例頁那張 .ccard：照片滿版、文字直接疊在圖上。
+ * 上圖下白底的版本一張卡就將近 700px 高，側欄被壓到只剩 352px，
+ * 整塊讀起來是「一張大圖配三條小列」而不是一個案例輪播。
  */
-export const deck = (items, { mt = false, link = '查看內容' } = {}) => {
+export const deck = (items, { mt = false, link = '查看內容', overlay = false } = {}) => {
   const im = mt ? 'mt-card__im' : 'card__im';
   const bd = mt ? 'mt-card__bd' : 'card__bd';
   const en = mt ? 'mt-card__en' : 'card__en en';
-  return `<div class="deck" data-deck>
-<div class="deck__stage">${items.map((o, i) => `<div class="deck__s${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' hidden'}>
-${o.href ? `<a class="card" href="${o.href}">` : '<div class="card">'}
+  const body = (o, i) => overlay
+    ? `${o.href ? `<a class="ccard" href="${o.href}">` : '<div class="ccard">'}
+<div class="ph" style="background-image:url(${src(o.img)})"></div>
+${o.tag ? `<span class="ccard__tag">${o.tag}</span>` : ''}
+<div class="ccard__bd"><span class="ccard__en">${o.en || `${two(i + 1)} / ${two(items.length)}`}</span>
+<h3>${o.t}</h3><p>${o.d}</p>
+${o.href ? `<span class="ccard__go">${link}${ic.ar}</span>` : ''}</div>
+${o.href ? '</a>' : '</div>'}`
+    : `${o.href ? `<a class="card" href="${o.href}">` : '<div class="card">'}
 <div class="${im}">${o.tag ? `<span class="mt-card__tag">${o.tag}</span>` : ''}<div class="ph" style="background-image:url(${src(o.img)})"></div></div>
 <div class="${bd}"><span class="${en}">${o.en || `${two(i + 1)} / ${two(items.length)}`}</span><h3>${o.t}</h3><p>${o.d}</p>
 ${o.href ? `<span class="${mt ? 'mt-link' : 'tlink'}"><span class="ul">${link}</span>${ic.ar}</span>` : ''}</div>
-${o.href ? '</a>' : '</div>'}</div>`).join('')}</div>
+${o.href ? '</a>' : '</div>'}`;
+  return `<div class="deck${overlay ? ' deck--ov' : ''}" data-deck>
+<div class="deck__stage">${items.map((o, i) => `<div class="deck__s${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' hidden'}>
+${body(o, i)}</div>`).join('')}</div>
 <div class="deck__nav" role="tablist">${items.map((o, i) => `<button class="deck__i" type="button" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
 <span class="deck__th"><span class="ph" style="background-image:url(${src(o.img)})"></span></span>
 <span class="deck__tx"><span class="deck__n en">${two(i + 1)}</span><b>${o.t}</b><span class="deck__d">${o.d}</span></span></button>`).join('')}</div>

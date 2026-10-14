@@ -143,7 +143,7 @@ const caseSec = `<section class="mt-sec" id="cases">
 ${mhead({ eyebrow: 'Case Studies', title: '實績案例', desc: '案例依客戶保密需求匿名呈現。', mod: ' mt-head--flush' })}
 <a class="btn btn--ghost btn--sm" href="cases.html">查看全部${ic.ar}</a>
 </div>
-${deck(cases, { mt: true, link: '查看案例' })}
+${deck(cases, { mt: true, overlay: true, link: '查看案例' })}
 </div>
 </section>`;
 
