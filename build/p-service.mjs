@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, banner, head2, fig, ic, flow } from './layout.mjs';
+import { head, header, footer, cta, banner, head2, fig, ic, flow, fico } from './layout.mjs';
 
 const modes = [
   ['來料加工', 'Toll Processing', '客戶提供材料與圖面', '前行負責成型、檢驗與包裝', ['材料由客戶指定並供應', '製程參數由前行確認', '依圖面進行尺寸檢驗']],
@@ -8,12 +8,12 @@ const modes = [
 ];
 
 const items = [
-  ['模具開發協助', '檢討澆口、脫模與冷卻配置，模具可委外開發或由客戶提供。'],
-  ['試模打樣', '小批試模驗證尺寸與外觀，確認後再進入量產。'],
-  ['量產製造', '製程參數固定後穩定生產，保留批次紀錄。'],
-  ['二次加工', '去毛邊、鑽孔、組裝等後加工依需求安排。'],
-  ['品質檢驗', '依檢驗規範進行尺寸與外觀查核並出具紀錄。'],
-  ['包裝出貨', '依客戶指定包裝方式與標示出貨。'],
+  ['mold', '模具開發協助', '檢討澆口、脫模與冷卻配置，模具可委外開發或由客戶提供。'],
+  ['scope', '試模打樣', '小批試模驗證尺寸與外觀，確認後再進入量產。'],
+  ['gear', '量產製造', '製程參數固定後穩定生產，保留批次紀錄。'],
+  ['tool', '二次加工', '去毛邊、鑽孔、組裝等後加工依需求安排。'],
+  ['clip', '品質檢驗', '依檢驗規範進行尺寸與外觀查核並出具紀錄。'],
+  ['box', '包裝出貨', '依客戶指定包裝方式與標示出貨。'],
 ];
 
 const coop = [
@@ -67,8 +67,8 @@ ${head2({ eyebrow: 'Models', title: '三種合作模式', desc: '依客戶提供
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Scope', title: '服務項目', desc: '以下為目前實際提供的項目，特殊需求可另行討論。', center: true })}
-<div class="grid g-3" data-stag>${items.map(([t, d]) => `<div class="ic">
-<div class="ic__ico">${ic.file}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+<div class="grid g-3" data-stag>${items.map(([k, t, d]) => `<div class="ic">
+<div class="ic__ico">${fico(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="sec sec--gray"><div class="wrap">

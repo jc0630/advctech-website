@@ -5,13 +5,13 @@ import { NEWS } from './p-home.mjs';
 /* ============ 實績案例 ============ */
 const CASES = [
   ['large', '大型機台', '半導體設備廠', '大型載具結構件', 'shot-2', '單件投影面積大、需整件成型以避免接合面。'],
-  ['teflon', '鐵弗龍', '化工製程設備商', 'PFA 管件與內襯零件', 'shot-3', '長期接觸強酸環境，要求低析出與耐溫穩定。'],
+  ['teflon', '鐵氟龍', '化工製程設備商', 'PFA 管件與內襯零件', 'shot-3', '長期接觸強酸環境，要求低析出與耐溫穩定。'],
   ['special', '特殊材料', '精密儀器製造商', 'PEEK 耐磨傳動件', 'shot-1', '高速運轉下的耐磨耗與尺寸穩定需求。'],
   ['large', '大型機台', '物流設備商', '週轉箱與托盤類大件', 'shot-5', '需兼顧強度與重量，批量需求穩定。'],
-  ['teflon', '鐵弗龍', '分析儀器廠', 'FEP 流體接頭', 'shot-4', '需耐藥品並維持內壁潔淨度。'],
+  ['teflon', '鐵氟龍', '分析儀器廠', 'FEP 流體接頭', 'shot-4', '需耐藥品並維持內壁潔淨度。'],
   ['special', '特殊材料', '電子零組件廠', 'PPS 高溫絕緣件', 'shot-6', '須承受迴焊高溫且尺寸不得變形。'],
 ];
-const FT = [['all', '全部案例'], ['large', '大型機台'], ['teflon', '鐵弗龍'], ['special', '特殊材料']];
+const FT = [['all', '全部案例'], ['large', '大型機台'], ['teflon', '鐵氟龍'], ['special', '特殊材料']];
 
 const caseBody = `<section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Case Studies', title: '實際承接的零件類型', desc: '案例依客戶保密需求以產業別匿名呈現，照片已避開客戶識別資訊。', center: true })}
@@ -85,7 +85,7 @@ const nd = `<section class="sec"><div class="wrap" style="max-width:800px">
 <h1 class="rv" style="font-size:clamp(26px,3.4vw,34px);margin-bottom:32px">氟樹脂射出成型：PFA 與 FEP 的製程差異</h1>
 ${fig('teflon', '16x9')}
 <div class="rv" style="margin-top:40px">
-<p>「鐵弗龍」是氟樹脂的通稱，實務上常見的材料包含 PTFE、PFA、FEP、ETFE 等。其中 PTFE 熔融黏度極高，無法以一般射出成型加工，必須採壓製燒結；可用於射出成型的，主要是 PFA 與 FEP。</p>
+<p>「鐵氟龍」是氟樹脂的通稱，實務上常見的材料包含 PTFE、PFA、FEP、ETFE 等。其中 PTFE 熔融黏度極高，無法以一般射出成型加工，必須採壓製燒結；可用於射出成型的，主要是 PFA 與 FEP。</p>
 <h3 style="margin-top:34px">流動性與成型溫度</h3>
 <p>FEP 的熔點與加工溫度較 PFA 低，流動性相對好，適合薄件與細部結構；PFA 則在耐溫與機械強度上較具優勢，長期使用溫度更高，常見於需要耐溫又要求潔淨度的流體零件。</p>
 <h3 style="margin-top:34px">模具與設備考量</h3>
@@ -128,12 +128,9 @@ ${txt('name', '聯絡人', '姓名', true)}
 ${txt('tel', '聯絡電話', '含分機', true, 'tel')}
 ${txt('email', 'Email', 'name@company.com', true, 'email')}
 ${sel('industry', '產業別', [['', '請選擇'], ['semi', '半導體／設備'], ['chem', '化工／製程設備'], ['elec', '電子零組件'], ['machine', '機械／工業設備'], ['other', '其他']])}
-${sel('need', '需求類型', [['', '請選擇'], ['large', '大型機台射出'], ['teflon', '鐵弗龍（PFA／FEP）射出'], ['special', '特殊材料射出'], ['oem', '材料代工／OEM／ODM'], ['other', '其他或尚未確定']], true)}
-${txt('material', '材料', '例：PFA、PEEK，或說明使用環境')}
-${txt('qty', '預估數量', '例：試作 50 件、年需求 5,000 件')}
+${sel('need', '需求類型', [['', '請選擇'], ['large', '大型機台射出'], ['teflon', '鐵氟龍（PFA／FEP）射出'], ['special', '特殊材料射出'], ['oem', '材料代工／OEM／ODM'], ['other', '其他或尚未確定']], true)}
 <div class="fld fld--full"><label for="msg">需求說明</label>
 <textarea id="msg" name="msg" placeholder="請說明零件用途、使用環境（溫度／藥品／負載）、關鍵尺寸或外觀要求，以及希望的交期。"></textarea></div>
-<div class="formnote">${ic.lock}<span>圖面請於送出後以 Email 寄至 <a class="en" href="mailto:${S.mail}">${S.mail}</a>（STEP、IGES、DWG、PDF 皆可）。您提供的圖面與規格資料僅供內部評估與報價使用，不會對外揭露；如需簽署保密協議（NDA），請於需求說明中註明。</span></div>
 <div class="fld fld--full"><button class="btn" type="submit" style="width:100%" data-mag>送出詢價${ic.ar}</button></div>
 </form>
 <p class="cx__note">※ 此表單為前端示範，上線前需串接後端收件程式或表單服務。</p>

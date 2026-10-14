@@ -83,7 +83,7 @@ ${head2({ eyebrow: 'Policy', title: '品質政策與認證', desc: '以可重現
 <div class="certgrid" data-stag>${certs.map(([f, n]) => `<div class="certcard" data-lb="${src(f)}" data-cap="${n}">
 <div class="figure figure--3x4"><div class="ph" style="background-image:url(${src(f)})"></div></div>
 <div class="nm">${n}</div></div>`).join('')}</div>
-<p class="sec-desc" style="text-align:center;margin-top:24px;font-size:14px">※ 證書圖示為版面示意，上線前請替換為實際證書掃描檔。</p>
+<p class="sec-desc" style="text-align:center;margin-top:24px;font-size:14px">※ 目前四格使用的是證書樣版圖（assets/img/證書.jpg），上線前請替換為各項實際證書掃描檔。</p>
 </div></section>
 
 <section class="sec sec--gray"><div class="wrap">
@@ -93,7 +93,7 @@ ${flow(qcFlow)}
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Equipment', title: '檢測設備', center: true })}
-${deck(devices)}
+${deck(devices, { overlay: true })}
 </div></section>`;
 
 writeFileSync('quality.html', head({ title: '品質管理', desc: '前行科技品質管理：IQC、IPQC、FQC、OQC 四階段檢驗流程，搭配檢測設備與完整批次紀錄，確保射出成型品質一致。' })

@@ -13,6 +13,10 @@ export const FILES = {
   drawing: 'architectural-blueprints.jpg',
 };
 
+// 不經 img.mjs 壓縮、直接沿用原檔名的圖（客戶自行放進 assets/img/ 的素材）
+// 路徑先 percent-encode，避免中文檔名進到 CSS 的 url() 與 HTML 屬性裡。
+const RAW = { cert: `assets/img/${encodeURIComponent('證書.jpg')}` };
+
 // 版位 → 照片（可重複使用同一張）
 // 每個版位都必須列在這裡。沒列到的會掉進 src() 的 .svg 退路，
 // 而佔位 SVG 已經移除 —— 那會變成一塊空白，不是退而求其次的圖。
@@ -28,8 +32,8 @@ export const PHOTO = {
   'plant-4': 'clean', 'plant-5': 'engineer',
   'shot-1': 'drawing', 'shot-2': 'plastic', 'shot-3': 'robot', 'shot-4': 'inspect',
   'shot-5': 'machine', 'shot-6': 'pcb',
-  // 認證／紀錄：沒有實際證書掃描檔，先用意思接近的照片佔位
-  'cert-1': 'clean', 'cert-2': 'plant', 'cert-3': 'inspect', 'cert-4': 'plastic',
+  // 認證／紀錄：四格都指向客戶提供的證書掃描檔
+  'cert-1': 'cert', 'cert-2': 'cert', 'cert-3': 'cert', 'cert-4': 'cert',
   // 產品：同一分類內的四項要用不同照片，否則相關產品卡片會整排重複
   'p-large-housing': 'machine', 'p-large-crate': 'plant',
   'p-large-panel': 'plastic', 'p-large-frame': 'engineer',
@@ -41,5 +45,5 @@ export const PHOTO = {
 
 export const src = (n) => {
   if (!PHOTO[n]) throw new Error(`photo.mjs：版位「${n}」沒有對應照片，請在 PHOTO 補上`);
-  return `assets/img/photo-${PHOTO[n]}.jpg`;
+  return RAW[PHOTO[n]] || `assets/img/photo-${PHOTO[n]}.jpg`;
 };

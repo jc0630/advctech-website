@@ -1,6 +1,6 @@
 // 首頁：套用 assets/css/modern-theme.css 的現代化版面（.mt 命名空間）
 import { writeFileSync } from 'fs';
-import { head, header, footer, cta, ic, src, S, flow, deck, ncards } from './layout.mjs';
+import { head, header, footer, cta, ic, src, S, flow, deck, ncards, fico } from './layout.mjs';
 
 const slides = [
   ['hero-1', 'PRECISION MOLDING'], ['hero-2', 'PRODUCTION LINE'], ['hero-3', 'FLUOROPOLYMER'],
@@ -13,7 +13,7 @@ const mhead = ({ eyebrow, title, desc, mod = '' }) =>
 
 const shortcuts = [
   ['大型機台射出', 'products-large.html'],
-  ['鐵弗龍射出', 'products-teflon.html'],
+  ['鐵氟龍射出', 'products-teflon.html'],
   ['特殊材料射出', 'products-special.html'],
 ];
 
@@ -21,7 +21,7 @@ const shortcuts = [
    獨立成區塊後每筆補一句說明，數字／標題／說明三層各自有字級。 */
 const stats = [
   ['<span class="en" data-count="3">0</span><em>大</em>', '核心射出能力',
-    '大型機台、鐵弗龍與特殊材料三條產線並行。'],
+    '大型機台、鐵氟龍與特殊材料三條產線並行。'],
   ['<span class="en" data-count="1200">0</span><em>T</em>', '最大鎖模噸數',
     '可承接大投影面積與厚肉結構件的成型需求。'],
   ['<span class="en" data-count="15">0</span><em>年+</em>', '製造經驗',
@@ -86,7 +86,7 @@ ${mhead({ eyebrow: 'About Advctech', title: '專注代工本業的射出成型�
 
 const prods = [
   ['大型機台射出', 'Large Tonnage', 'large', '大型鎖模設備與大件成型經驗，適合結構件、箱體與大面積零件。', 'products-large.html'],
-  ['鐵弗龍射出', 'Fluoropolymer', 'teflon', '可熔融加工的氟樹脂（PFA、FEP）射出，耐化學、耐高溫、高潔淨。', 'products-teflon.html'],
+  ['鐵氟龍射出', 'Fluoropolymer', 'teflon', '可熔融加工的氟樹脂（PFA、FEP）射出，耐化學、耐高溫、高潔淨。', 'products-teflon.html'],
   ['特殊材料射出', 'Engineering Plastics', 'special', 'PEEK、PPS、PEI 等工程塑膠與改質材料成型，依特性調整製程。', 'products-special.html'],
 ];
 const products = `<section class="mt-sec mt-sec--paper" id="products">
@@ -116,7 +116,8 @@ ${flow(steps)}
 </div>
 </section>`;
 
-const certs = [['ISO 9001', '品質管理系統'], ['ISO 14001', '環境管理系統'], ['進料檢驗 IQC', '材料批次管控'], ['出貨檢驗 OQC', '全檢／抽檢紀錄']];
+const certs = [['shield', 'ISO 9001', '品質管理系統'], ['leaf', 'ISO 14001', '環境管理系統'],
+  ['clip', '進料檢驗 IQC', '材料批次管控'], ['box', '出貨檢驗 OQC', '全檢／抽檢紀錄']];
 const quality = `<section class="mt-sec mt-sec--dark" id="quality">
 <div class="mt-wrap mt-split mt-split--top">
 <div class="rv-l mt-sticky">
@@ -125,14 +126,14 @@ const quality = `<section class="mt-sec mt-sec--dark" id="quality">
 <p class="mt-desc">IQC → IPQC → FQC → OQC 四階段檢驗，每批次保留量測紀錄。</p>
 <a class="mt-link" style="margin-top:24px" href="quality.html"><span class="ul">品質制度說明</span>${ic.ar}</a></div>
 </div>
-<div class="mt-certs" data-stag>${certs.map(([a, b]) => `<div class="mt-cert">${ic.shield}<div><b>${a}</b><span>${b}</span></div></div>`).join('\n')}</div>
+<div class="mt-certs" data-stag>${certs.map(([k, a, b]) => `<div class="mt-cert">${fico(k)}<div><b>${a}</b><span>${b}</span></div></div>`).join('\n')}</div>
 </div>
 </section>`;
 
 const cases = [
   { en: '半導體設備廠', t: '大型載具結構件', img: 'shot-2', tag: '大型機台', href: 'cases.html',
     d: '依客戶圖面進行模具評估與試模，確認尺寸與外觀條件後轉入量產。' },
-  { en: '化工製程設備商', t: 'PFA 管件與內襯零件', img: 'shot-3', tag: '鐵弗龍', href: 'cases.html',
+  { en: '化工製程設備商', t: 'PFA 管件與內襯零件', img: 'shot-3', tag: '鐵氟龍', href: 'cases.html',
     d: '可熔融氟樹脂成型，耐化性與尺寸條件依客戶使用環境確認後量產。' },
   { en: '精密儀器製造商', t: 'PEEK 耐磨傳動件', img: 'shot-1', tag: '特殊材料', href: 'cases.html',
     d: '高溫工程塑膠成型，關鍵尺寸逐批量測並附檢驗紀錄交付。' },
