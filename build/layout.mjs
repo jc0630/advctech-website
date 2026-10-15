@@ -6,8 +6,8 @@ export const S = {
   en: 'Advancing Technology',
   slogan: '精準製造，驅動未來',
   sub: '持續精進製造技術與品質管理，提供專業、穩定且具彈性的 OEM／ODM 服務。',
-  tel: '03-000-0000',
-  telHref: 'tel:+886300000000',
+  tel: '03-397-1160',
+  telHref: 'tel:+88633971160',
   mail: 'sales@advctech.com.tw',
   addr: '桃園市○○區○○路 000 號',
   hours: '週一至週五 08:30–17:30',
@@ -252,13 +252,11 @@ export function header(active) {
 ${brand(false)}
 <nav class="nav">${nav}</nav>
 <div class="hdr__cta">
-<a class="hdr__tel" href="${S.telHref}">${ic.tel}<span class="en">${S.tel}</span></a>
 <a class="btn btn--sm" href="contact.html#inquiry">立即詢價${ic.ar}</a>
 <button class="burger" aria-label="選單"><i></i><i></i><i></i></button>
 </div></div></header>
 <div class="mnav">${mnav}
-<div class="mnav__cta"><a class="btn" href="contact.html#inquiry">立即詢價${ic.ar}</a>
-<a class="btn btn--ghost" href="${S.telHref}">${ic.tel}${S.tel}</a></div></div>`;
+<div class="mnav__cta"><a class="btn" href="contact.html#inquiry">立即詢價${ic.ar}</a></div></div>`;
 }
 
 export function banner({ title, en, img, crumbs }) {

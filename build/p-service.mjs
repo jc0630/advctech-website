@@ -31,13 +31,9 @@ const adv = [
   '每批次保留成型條件與檢驗紀錄，便於追溯',
 ];
 
-const chk = [
-  ['2D／3D 圖面', 'STEP、IGES、DWG 或 PDF 皆可；含公差標註更佳'],
-  ['材料需求', '指定材料或說明使用環境（溫度、藥品、負載）'],
-  ['數量與交期', '試作量、首批量與年度預估量'],
-  ['規格要求', '外觀等級、關鍵尺寸、表面處理或後加工需求'],
-];
-
+// 「詢價需準備的資料」區塊依客戶要求移除（連同原本的 chk 清單資料）。
+// 移除後「合作優勢」與「常見問題」會連成兩段白底，所以 FAQ 改掛 sec--gray
+// 維持灰白交錯；日後若把區塊加回來，記得把 FAQ 改回 sec。
 const faqs = [
   ['最低訂購量如何計算？', '依零件尺寸、材料與模具條件而異。小型件通常以單批次經濟量計算，大型件可依排程另行評估。建議提供圖面與預估年用量，我們會一併回覆建議批量。'],
   ['打樣需要多久時間？', '若使用現有模具，試作品約 3–7 個工作天；需新開模具時，時間以模具製作進度為準，開模前會先提供時程表。'],
@@ -83,13 +79,7 @@ ${flow(coop)}
 <a class="tlink" style="margin-top:22px" href="quality.html"><span class="ul">查看品質管理制度</span>${ic.ar}</a></div>
 </div></section>
 
-<section class="sec sec--gray"><div class="wrap">
-${head2({ eyebrow: 'Checklist', title: '詢價需準備的資料', desc: '資料越完整，評估與報價越快；缺少部分資料仍可先行諮詢。' })}
-<ul class="chk" data-stag>${chk.map(([t, d]) => `<li><span class="bx"></span><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
-<div style="margin-top:36px"><a class="btn" href="contact.html#inquiry" data-mag>提供圖面詢價${ic.ar}</a></div>
-</div></section>
-
-<section class="sec"><div class="wrap" style="max-width:960px">
+<section class="sec sec--gray"><div class="wrap" style="max-width:960px">
 ${head2({ eyebrow: 'FAQ', title: '常見問題', center: true })}
 <div class="faq rv">${faqs.map(([q, a]) => `<div class="fq">
 <button class="fq__q">${q}<span class="fq__ic"></span></button>
