@@ -1201,6 +1201,10 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   .flow__wm{display:none}  /* 窄螢幕文字會蓋到浮水印 */
   .deck__nav{grid-template-columns:1fr}
   .deck__i{grid-template-columns:76px minmax(0,1fr);gap:14px}
+  /* 縮圖的 min-height:72px 會先把高度撐到 72，aspect-ratio:4/3 再反推出 96px 寬——
+     比 76px 的欄寬還寬，縮圖就溢出欄位壓到右邊的文字上。寬度改回由欄寬決定；
+     收回一欄之後也不需要 4/3，縮圖撐滿列高、回到桌機版的直式長條。 */
+  .deck__th{width:100%;min-height:0;height:100%;aspect-ratio:auto}
   .cta .wrap{flex-direction:column;align-items:flex-start;gap:28px}
   .cta h2{font-size:24px}
   .ftr__top{grid-template-columns:1fr;gap:36px;padding-bottom:40px}
