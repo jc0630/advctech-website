@@ -34,7 +34,7 @@ const aboutBody = `
 <div class="sec-head center"><div class="eyebrow en">Philosophy</div>
 <h2 class="sec-title" style="font-size:clamp(28px,4vw,44px);letter-spacing:.14em">品質　專業　效率　誠信</h2>
 <p class="sec-desc">四項理念對應到日常的五個做法。</p></div>
-<div class="grid g-3" data-stag>${values.map(([k, t, d], i) => `<div class="ic">
+<div class="grid g-3 duo" data-stag>${values.map(([k, t, d], i) => `<div class="ic">
 <div class="ic__n en">0${i + 1}</div><div class="ic__ico">${fico(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
 <div class="ic" style="display:flex;flex-direction:column;justify-content:center;background:var(--navy)">
 <h3 style="color:#fff;font-size:20px">想了解我們怎麼做？</h3>
@@ -80,7 +80,7 @@ const qBody = `
 ${head2({ eyebrow: 'Policy', title: '品質政策與認證', desc: '以可重現的製程與完整紀錄確保批次間品質一致；僅列出已實際取得的認證，申請中項目不列入。', center: true })}
 <div class="rv" style="max-width:860px;margin:0 auto 56px;text-align:center;padding:36px;background:var(--gray-bg);border-radius:var(--radius)">
 <p style="font-size:19px;color:var(--navy);line-height:1.9;margin:0">「以穩定的製程參數與完整的檢驗紀錄，<br>讓客戶每一批零件都得到相同的品質。」</p></div>
-<div class="certgrid" data-stag>${certs.map(([f, n]) => `<div class="certcard" data-lb="${src(f)}" data-cap="${n}">
+<div class="certgrid swipe" data-stag>${certs.map(([f, n]) => `<div class="certcard" data-lb="${src(f)}" data-cap="${n}">
 <div class="figure figure--3x4"><div class="ph" style="background-image:url(${src(f)})"></div></div>
 <div class="nm">${n}</div></div>`).join('')}</div>
 <p class="sec-desc" style="text-align:center;margin-top:24px;font-size:14px">※ 目前四格使用的是證書樣版圖（assets/img/證書.jpg），上線前請替換為各項實際證書掃描檔。</p>

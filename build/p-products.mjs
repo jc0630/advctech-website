@@ -248,12 +248,12 @@ function category(c) {
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Products', title: '產品項目', desc: `此分類目前承接的 ${list.length} 類品項，點選可查看各品項的規格與製程說明。所有零件皆依客戶圖面製造，不提供標準品販售。`, center: true })}
-<div class="grid g-4" data-stag>${list.map(pcard).join('')}</div>
+<div class="grid g-4 swipe" data-stag>${list.map(pcard).join('')}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Features', title: '分類特色', center: true })}
-<div class="grid g-4" data-stag>${c.feats.map(([k, t, d], i) => `<div class="ic">
+<div class="grid g-4 duo" data-stag>${c.feats.map(([k, t, d], i) => `<div class="ic">
 <div class="ic__n en">0${i + 1}</div><div class="ic__ico">${fico(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </div></section>
 
@@ -266,13 +266,13 @@ ${head2({ eyebrow: 'Features', title: '分類特色', center: true })}
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Materials', title: '可加工材料', desc: '以下為常用材料，其他材料可提供規格書評估。' })}
-<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th style="width:200px">材料</th><th>特性與適用說明</th></tr></thead>
+<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th class="tbl__k">材料</th><th>特性與適用說明</th></tr></thead>
 <tbody>${c.mats.map(([m, d]) => `<tr><td><strong class="en">${m}</strong></td><td>${d}</td></tr>`).join('')}</tbody></table></div>
 </div></section>
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Applications', title: '應用領域', desc: '以下為目前實際服務的產業與零件類型。', center: true })}
-<div class="grid g-3" data-stag>${c.apps.map(([k, t, d]) => `<div class="ic">
+<div class="grid g-3 duo" data-stag>${c.apps.map(([k, t, d]) => `<div class="ic">
 <div class="ic__ico">${fico(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </div></section>
 
@@ -285,7 +285,7 @@ ${head2({ eyebrow: 'Gallery', title: '製程照片', desc: '點擊可放大檢�
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Other Categories', title: '其他分類', center: true })}
-<div class="grid g-2" data-stag>${others.map(o => `<a class="card" href="${o.file}">
+<div class="grid g-2 swipe" data-stag>${others.map(o => `<a class="card" href="${o.file}">
 <div class="card__im" style="aspect-ratio:21/9"><div class="ph" style="background-image:url(${src(o.img)})"></div></div>
 <div class="card__bd"><span class="card__en">${o.en}</span><h3>${o.t}</h3><p>${o.desc}</p>
 <span class="tlink"><span class="ul">查看分類</span>${ic.ar}</span></div></a>`).join('')}</div>
@@ -324,14 +324,14 @@ function detail(p) {
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Specifications', title: '規格與製程條件', desc: '以下為一般可承接的範圍，實際規格以圖面評估結果為準。' })}
 <div class="tbl-wrap rv"><table class="tbl"><tbody>
-${p.specs.map(([k, v]) => `<tr><th style="width:220px;text-align:left">${k}</th><td>${v}</td></tr>`).join('')}
+${p.specs.map(([k, v]) => `<tr><th class="tbl__k">${k}</th><td>${v}</td></tr>`).join('')}
 </tbody></table></div>
 <p class="sec-desc" style="margin-top:22px">${p.note}</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Features', title: '製程重點', center: true })}
-<div class="grid g-4" data-stag>${p.feats.map(([k, f], i) => `<div class="ic">
+<div class="grid g-4 duo" data-stag>${p.feats.map(([k, f], i) => `<div class="ic">
 <div class="ic__n en">0${i + 1}</div><div class="ic__ico">${fico(k)}</div><h3 style="font-size:17px">${f}</h3></div>`).join('')}</div>
 </div></section>
 
@@ -348,7 +348,7 @@ ${flow(makeFlow)}
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Related', title: `${c.t}的其他品項`, center: true })}
-<div class="grid g-3" data-stag>${rel.map(pcard).join('')}</div>
+<div class="grid g-3 swipe" data-stag>${rel.map(pcard).join('')}</div>
 </div></section>`;
 
   writeFileSync(prodFile(p), head({ title: `${p.t}｜${c.t}`, desc: `${p.t}（${p.en}）｜${p.desc}前行科技依客戶圖面提供射出成型代工。` })

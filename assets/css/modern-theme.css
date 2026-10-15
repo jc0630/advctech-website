@@ -652,6 +652,25 @@
   .mt .fstep__d svg{width:21px;height:21px}
 }
 
+/* 行動版閱讀優化：主體寫在 main.css 的「行動版閱讀優化」那一節。
+   首頁要再宣告一次 —— `.mt-g3`／`.mt .ncards` 跟 `.swipe` 同權重或更高，
+   而且本檔晚載入，不補這幾行首頁的橫滑列會被打回一欄
+   （與第 16b 節的 Footer 覆寫同一個原因）。 */
+@media (max-width:1023px){
+  .mt .hdr__cta{margin-left:auto}
+}
+@media (max-width:767px){
+  .mt .swipe{
+    grid-template-columns:none;gap:14px;
+    /* 首頁的左右留白是 --mt-pad，出血量要跟著它走才貼得到螢幕邊 */
+    margin-inline:calc(var(--mt-pad) * -1);padding-inline:var(--mt-pad);
+    scroll-padding-left:var(--mt-pad);
+  }
+  .mt .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* 與 main.css 同一個理由：左右滑入會把元素推出版面，造成整頁可橫拉 */
+  .mt .rv-l,.mt .rv-r{transform:translateY(28px)}
+}
+
 /* ==========================================================================
    19. 降低動態偏好
    ========================================================================== */

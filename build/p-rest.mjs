@@ -15,9 +15,9 @@ const FT = [['all', '全部案例'], ['large', '大型機台'], ['teflon', '鐵�
 
 const caseBody = `<section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Case Studies', title: '實際承接的零件類型', desc: '案例依客戶保密需求以產業別匿名呈現，照片已避開客戶識別資訊。', center: true })}
-<div class="filters" data-filter-group style="justify-content:center">
+<div class="filters filters--center" data-filter-group>
 ${FT.map(([k, t], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
-<div class="grid g-3" data-stag>
+<div class="grid g-3 swipe" data-stag>
 ${CASES.map(([k, tag, ind, t, f, d]) => `<a class="ccard fitem" data-cat="${k}" href="case-detail.html">
 <div class="ph" style="background-image:url(${src(f)})"></div>
 <span class="ccard__tag">${tag}</span>

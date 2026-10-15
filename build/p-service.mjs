@@ -53,7 +53,7 @@ const body = `
 
 <section class="sec sec--gray"><div class="wrap">
 ${head2({ eyebrow: 'Models', title: '三種合作模式', desc: '依客戶提供的資源與需求深度選擇，分工範圍可於專案中調整。', center: true })}
-<div class="grid g-3" data-stag>${modes.map(([t, en, a, b, li], i) => `<div class="ic">
+<div class="grid g-3 swipe swipe--wide" data-stag>${modes.map(([t, en, a, b, li], i) => `<div class="ic">
 <div class="ic__n en">0${i + 1}</div><span class="card__en">${en}</span><h3>${t}</h3>
 <div style="margin:16px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
 <p style="margin:0 0 8px"><strong style="color:var(--navy)">客戶提供：</strong>${a}</p>
@@ -63,7 +63,7 @@ ${head2({ eyebrow: 'Models', title: '三種合作模式', desc: '依客戶提供
 
 <section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Scope', title: '服務項目', desc: '以下為目前實際提供的項目，特殊需求可另行討論。', center: true })}
-<div class="grid g-3" data-stag>${items.map(([k, t, d]) => `<div class="ic">
+<div class="grid g-3 duo" data-stag>${items.map(([k, t, d]) => `<div class="ic">
 <div class="ic__ico">${fico(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </div></section>
 

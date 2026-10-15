@@ -575,6 +575,8 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 .tbl tbody tr:hover{background:var(--gray-bg)}
 .tbl td strong{color:var(--navy);font-weight:500}
 .tbl-wrap{overflow-x:auto;border-radius:var(--radius)}
+/* 規格表左欄（項目名稱）。原本寫成行內 width，行動版要收窄卻蓋不掉，拉出來當 class。 */
+.tbl__k{width:210px;text-align:left}
 
 /* 材料標籤 */
 .tags{display:flex;flex-wrap:wrap;gap:10px}
@@ -587,6 +589,9 @@ h2.sec-title{font-size:32px;margin-bottom:16px}
 
 /* 篩選標籤 */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
+/* 置中版（案例頁）。原本寫成行內 style，但行動版要改成單排橫捲靠左起，
+   行內樣式會蓋掉媒體查詢，所以拉出來當 class。 */
+.filters--center{justify-content:center}
 .fbtn{padding:10px 22px;border:1px solid var(--line);background:#fff;border-radius:100px;font-size:14.5px;
   color:var(--muted);cursor:pointer;font-family:inherit;transition:all .35s var(--ease)}
 .fbtn:hover{border-color:var(--tech);color:var(--tech)}
@@ -1221,4 +1226,92 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   .sec-head{margin-bottom:32px}
   .card__bd{padding:26px}
   .ic{padding:30px 24px}
+}
+
+/* =========================================================
+   行動版閱讀優化
+   ---------------------------------------------------------
+   手機上所有格線都收成一欄，每頁變成 7～12 個螢幕高，讀完要滑很久。
+   這裡用兩個 class 把長度壓下來，都只在 ≤767px 生效，桌機完全不受影響：
+
+     .swipe  整列改成橫向滑動。卡片寬 78%，下一張固定露出一角 ——
+             這就是「還有東西可以滑」的提示，不必再加箭頭或文字。
+             用 grid-auto-flow:column 而非 flex，列高才會自動等高。
+     .duo    一欄兩格。給圖示卡用，縮排版與字級後兩張並排仍讀得完。
+
+   哪一列用哪一種，寫在 build/ 的模板上：有照片、各自成一則的卡片用
+   .swipe（看一張是一張）；只有圖示＋標題＋兩行說明的卡用 .duo
+   （並排掃視比較快）。兩者都不要用在「表單、表格、條列」上。
+   ========================================================= */
+@media (max-width:991px){
+  /* nav 收起來後，原本靠 .nav 的 margin-right:auto 撐開的空間跟著消失，
+     漢堡會黏在 logo 右邊。改由 .hdr__cta 自己吃掉左側空間，定在右上角。 */
+  .hdr__cta{margin-left:auto}
+}
+
+@media (max-width:767px){
+  .swipe{
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;
+    gap:14px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-left:20px;
+    /* 負 margin 讓卡片出血到螢幕邊，padding 再把第一張推回內容線上 */
+    margin-inline:-20px;padding-inline:20px;padding-bottom:2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{scroll-snap-align:start}
+  /* 內容多的卡（例如三種合作模式）留寬一點，條列才不會被擠成一行兩字 */
+  .swipe--wide{grid-auto-columns:86%}
+  /* 橫滑時卡片不要再上浮，位移會跟捲動打架 */
+  .swipe>.card:hover,.swipe>.ic:hover,.swipe>.ccard:hover,
+  .swipe>.ncard:hover,.swipe>.certcard:hover{transform:none}
+
+  .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* 奇數張時最後一張補滿整列，右下角才不會缺一塊 */
+  .duo>*:last-child:nth-child(odd){grid-column:1/-1}
+  .duo>.ic{padding:20px 16px}
+  .duo>.ic .ic__ico{width:34px;height:34px;margin-bottom:12px}
+  .duo>.ic .ic__n{font-size:36px;right:11px;top:7px}
+  .duo>.ic h3{font-size:16px;margin-bottom:7px;line-height:1.5}
+  .duo>.ic p{font-size:13px;line-height:1.7}
+
+  /* Footer 一欄排下來有 1176px，等於每頁結尾都多滑一個半螢幕。
+     導覽兩欄並排，品牌與聯絡資訊各自佔滿一列。 */
+  .ftr{padding:54px 0 0}
+  .ftr__top{grid-template-columns:1fr 1fr;gap:28px 20px;padding-bottom:32px}
+  .ftr__brand,.ftr__top>div:last-child{grid-column:1/-1}
+  .ftr__brand p{margin-top:16px;max-width:none;font-size:13.5px;line-height:1.8}
+  .ftr h4{margin-bottom:14px}
+  .ftr__nav li{margin-bottom:10px}
+  .ftr__ct li{margin-bottom:12px}
+
+  /* 保險絲：任何元件不小心超出版面時，不要讓整頁變成可以橫向拉動。
+     只開在手機 —— 根層或桌機層加 clip 會讓 .cdt__side／.mt-sticky
+     的 position:sticky 失效（實測過），而這兩個在 ≤991px 本來就是 static。 */
+  body{overflow-x:clip}
+
+  /* 規格表只有 350px 可用，左欄還佔 210px 的話右邊的說明會變成一行三個字。
+     左欄縮到剛好放得下「一般肉厚」四個字，其餘讓給內容。 */
+  .tbl{font-size:14px}
+  .tbl th,.tbl td{padding:12px 13px}
+  .tbl__k{width:92px}
+
+  /* 窄欄寬容易把最後一兩個字擠成孤行（「⋯⋯可另行討／論。」）。
+     交給瀏覽器重排，標題求各行等長、內文只避免孤字。 */
+  h2.sec-title,.mt .sec-title{text-wrap:balance}
+  .sec-desc,.mt-desc,.lead{text-wrap:pretty}
+
+  /* 篩選鈕在手機上會換行成兩排、還因為 justify-content:center 把最後一顆
+     孤零零丟在中間。改成單排橫捲，跟下面的卡片列同一個操作方式。 */
+  .filters,.filters--center{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
+    margin-inline:-20px;padding-inline:20px;margin-bottom:26px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .fbtn{flex:none;padding:9px 18px;font-size:14px}
+
+  /* 進場動畫改成上下位移。.rv-l／.rv-r 的 translateX(±36px) 在手機上
+     會把元素推出版面，捲到它之前整頁都能橫向拉動 16px；
+     而且 390px 寬的畫面上左右滑入本來就看不太出來。
+     首頁的同名規則在 modern-theme.css，那邊也要擋一次。 */
+  .rv-l,.rv-r{transform:translateY(28px)}
 }

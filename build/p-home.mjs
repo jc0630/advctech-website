@@ -92,7 +92,7 @@ const prods = [
 const products = `<section class="mt-sec mt-sec--paper" id="products">
 <div class="mt-wrap">
 ${mhead({ eyebrow: 'Capabilities', title: '三大產品分類', desc: '依材料特性與零件尺寸選擇對應產線，先確認需求可行性，再進入打樣與量產。', mod: ' mt-head--center' })}
-<div class="mt-grid mt-g3" data-stag>
+<div class="mt-grid mt-g3 swipe" data-stag>
 ${prods.map(([t, en, img, d, h], i) => `<a class="card" href="${h}">
 <div class="mt-card__im"><span class="mt-card__n en">0${i + 1}</span><div class="ph" style="background-image:url(${src(img)})"></div></div>
 <div class="mt-card__bd"><span class="mt-card__en en">${en}</span><h3>${t}</h3><p>${d}</p>
