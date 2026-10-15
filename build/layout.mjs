@@ -154,7 +154,7 @@ ${body(o, i)}</div>`).join('')}</div>
  * items: [[date, cat, title, summary]]；filter=true 時加上消息頁篩選要用的屬性。
  */
 export const ncards = (items, { filter = false } = {}) =>
-  `<div class="ncards swipe" data-stag>${items.map(([d, c, t, s]) => `<a class="ncard${filter ? ' fitem' : ''}"${filter ? ` data-cat="${c}"` : ''} href="news-detail.html">
+  `<div class="ncards" data-stag>${items.map(([d, c, t, s]) => `<a class="ncard${filter ? ' fitem' : ''}"${filter ? ` data-cat="${c}"` : ''} href="news-detail.html">
 <div class="ncard__hd"><time class="en">${d.replace(/-/g, '.')}</time><span class="ncat">${c}</span></div>
 <h3>${t}</h3><p>${s}</p>
 <span class="ncard__go"><span class="ul">閱讀內容</span>${ic.ar}</span></a>`).join('\n')}</div>`;

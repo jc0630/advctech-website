@@ -1263,8 +1263,7 @@ h2.sec-title{font-size:var(--fs-h2);line-height:1.3;margin-bottom:18px}
   /* 內容多的卡（例如三種合作模式）留寬一點，條列才不會被擠成一行兩字 */
   .swipe--wide{grid-auto-columns:86%}
   /* 橫滑時卡片不要再上浮，位移會跟捲動打架 */
-  .swipe>.card:hover,.swipe>.ic:hover,.swipe>.ccard:hover,
-  .swipe>.ncard:hover,.swipe>.certcard:hover{transform:none}
+  .swipe>.card:hover,.swipe>.ic:hover,.swipe>.certcard:hover{transform:none}
 
   .duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   /* 奇數張時最後一張補滿整列，右下角才不會缺一塊 */

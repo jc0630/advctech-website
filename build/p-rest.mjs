@@ -17,7 +17,7 @@ const caseBody = `<section class="sec"><div class="wrap">
 ${head2({ eyebrow: 'Case Studies', title: '實際承接的零件類型', desc: '案例依客戶保密需求以產業別匿名呈現，照片已避開客戶識別資訊。', center: true })}
 <div class="filters filters--center" data-filter-group>
 ${FT.map(([k, t], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
-<div class="grid g-3 swipe" data-stag>
+<div class="grid g-3" data-stag>
 ${CASES.map(([k, tag, ind, t, f, d]) => `<a class="ccard fitem" data-cat="${k}" href="case-detail.html">
 <div class="ph" style="background-image:url(${src(f)})"></div>
 <span class="ccard__tag">${tag}</span>
@@ -54,9 +54,8 @@ ${[['需求', '客戶原本以多件組裝的方式製作載具框架，接合�
   ['做法', '先以圖面檢討成型可行性，調整肋條配置與脫模角，並重新規劃澆口位置以降低翹曲。試模後以實測尺寸修正保壓與冷卻條件，確認變形量落在公差內。'],
   ['成果', '改為整件成型後取消組裝工序，平面度較原設計改善，批次間尺寸差異穩定收斂於公差範圍內。後續以固定參數量產，並保留每批成型條件紀錄。']]
     .map(([t, d]) => `<h3 style="font-size:21px;margin-top:32px">${t}</h3><p>${d}</p>`).join('')}
-<div style="display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)">
-<a class="tlink" href="cases.html">${ic.ar.replace('M2 8h11M9 4l4 4-4 4', 'M14 8H3M7 4L3 8l4 4')}<span class="ul">回列表</span></a>
-<a class="tlink" href="case-detail.html"><span class="ul">下一則案例</span>${ic.ar}</a></div>
+<div style="margin-top:48px;padding-top:28px;border-top:1px solid var(--line)">
+<a class="tlink" href="cases.html">${ic.ar.replace('M2 8h11M9 4l4 4-4 4', 'M14 8H3M7 4L3 8l4 4')}<span class="ul">回列表</span></a></div>
 </div></div></section>`;
 
 writeFileSync('case-detail.html', head({ title: '大型載具結構件｜實績案例', desc: '半導體設備廠大型載具結構件射出成型案例：從多件組裝改為整件成型的需求、做法與成果。' })
@@ -93,9 +92,8 @@ ${fig('teflon', '16x9')}
 <h3 style="margin-top:34px">選用建議</h3>
 <p>若零件以耐化學與潔淨度為主要需求，且使用溫度較高，建議優先評估 PFA；若零件偏薄、結構細且對成本較敏感，可評估 FEP。實際選用仍需依使用環境的藥品種類、溫度與機械負載判斷，歡迎提供使用條件由我們協助評估。</p>
 </div>
-<div style="display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
-<a class="tlink" href="news.html"><span class="ul">回列表</span></a>
-<a class="tlink" href="news-detail.html"><span class="ul">下一則</span>${ic.ar}</a></div>
+<div style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+<a class="tlink" href="news.html">${ic.ar.replace('M2 8h11M9 4l4 4-4 4', 'M14 8H3M7 4L3 8l4 4')}<span class="ul">回列表</span></a></div>
 </div></section>`;
 
 writeFileSync('news-detail.html', head({ title: '氟樹脂射出成型：PFA 與 FEP 的製程差異', desc: '從流動性、成型溫度到模具設計重點，說明 PFA 與 FEP 兩種可熔融氟樹脂的選用考量，以及 PTFE 無法射出成型的原因。' })
