@@ -210,14 +210,16 @@ ${logo(dark)}
 <span class="brand__tx"><b>前行科技</b><span>${S.en}</span></span></a>`;
 
 export function head(p) {
+  // 內頁一律「頁名｜公司全名」；首頁要把品牌放最前面，改傳 full 直接指定整串。
+  const t = p.full || `${p.title}｜${S.name}`;
   return `<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${p.title}｜${S.name}</title>
+<title>${t}</title>
 <meta name="description" content="${p.desc}">
-<meta property="og:title" content="${p.title}｜${S.name}">
+<meta property="og:title" content="${t}">
 <meta property="og:description" content="${p.desc}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="${p.mt ? '#0A1F2E' : '#173547'}">

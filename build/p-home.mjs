@@ -168,7 +168,7 @@ ${ncards(NEWS.slice(0, 3))}
 writeFileSync('index.html',
   head({
     mt: true,
-    title: '大型射出｜氟樹脂射出｜特殊材料射出代工',
+    full: '前行科技股份有限公司｜Advctech 晶圓載具｜客製化晶舟盒',
     desc: `${S.name}專注於精密零組件製造，提供 OEM／ODM 客製化服務，從產品開發、製造加工至品質管理，致力於提供穩定可靠的產品與專業製造服務。`,
   })
   + header('index.html')
